@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirikshan · Investor 360 (prototype)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f8f8f8;font-family:'Mulish',system-ui,sans-serif;color:#0a192f}*{box-sizing:border-box}button,input,textarea{font-family:inherit}button{cursor:pointer}
+a{color:#dc6009}a:hover{color:#97291e}
+.card{background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.eb{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#dc6009;margin:8px 0 -8px}
+.h3{margin:0;font-size:18px;font-weight:800;color:#1a1414;line-height:1.3}.sub{margin:0;font-size:14px;color:#5c6e89;font-weight:500;line-height:1.45}
+.badge{font-size:12px;font-weight:800;padding:2px 7px;border-radius:999px;background:#e5e8eb;color:#0a192f}
+.chip.Not{color:#5c6e89;background:#f5f5f5;border-color:#e5e8eb}.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid;white-space:nowrap}
+.High{color:#b3261e;background:#fff2f2;border-color:#fca5a5}.Medium{color:#b4500a;background:#fff8f6;border-color:#f3b27a}.Low{color:#1e7a4c;background:#f0fdf4;border-color:#b5eac5}.Info{color:#4f6dd0;background:#eef1fc;border-color:#c9d3f3}.Neutral{color:#0a192f;background:#f5f5f5;border-color:#e5e8eb}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{background:#e5e8eb;text-align:left;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:12px;vertical-align:bottom}.tbl td{padding:12px;overflow-wrap:anywhere;border-top:1px solid #eef0f2;font-weight:600;vertical-align:middle}
+.kv{display:grid;grid-template-columns:40% 1fr auto;gap:8px;padding:10px 14px;font-size:14px;font-weight:600;border-top:1px solid #f0f1f3}.kv:nth-child(odd){background:#fafbfc}.kv:first-child{border-top:0}.k{color:#5c6e89;font-weight:500}
+.grp{border:1px solid #e5e8eb;border-radius:12px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid #e77817;color:#dc6009;background:#fff;white-space:nowrap}.btn:hover{background:#fff8f6}
+.btnp{border:0;color:#fff;background:linear-gradient(90deg,#be2a2a,#ef7f1a)}.btnp:hover{background:linear-gradient(90deg,#97291e,#e77817)}
+.seg{display:inline-flex;background:#f5f5f5;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}.segb{border:0;background:none;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;color:#5c6e89}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border:1px solid #e5e8eb;border-radius:8px;background:#fff;white-space:nowrap}
+.lnk{background:none;border:0;padding:0;color:#dc6009;font-weight:800;font-size:14px;text-decoration:underline}
+.edge{position:absolute;height:0;transform-origin:0 0;transition:opacity .2s}.node{position:absolute;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a192f;padding:0;transition:box-shadow .15s,opacity .2s}
+.nl{position:absolute;width:140px;text-align:center;font-size:12px;line-height:1.3;pointer-events:none;transition:opacity .2s}
+.pm{font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px;background:#eef1fc;color:#4f6dd0;white-space:nowrap}
+.tbl .tag{white-space:normal}
+.flag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#0a192f}
+</style>
+
+<style>nav[aria-label="Main"]{position:sticky!important;top:0;height:100vh;align-self:flex-start}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#f8f8f8">
+
+<nav aria-label="Main" style="{{navStyle}}">
+<div style="{{logoWrap}}"><template data-sc="if" value="{{navOpen}}" hint-placeholder-val="{{ true }}"><img src="assets/nirikshan-logo.png" alt="Nirikshan" style="width:150px;height:auto;display:block"></template><template data-sc="if" value="{{navClosed}}" hint-placeholder-val="{{ false }}"><img src="assets/nirikshan-mark.png" alt="Nirikshan" style="width:44px;height:auto;display:block"></template></div>
+<button onClick="{{toggleNav}}" aria-label="{{navToggleLabel}}" title="{{navToggleLabel}}" aria-expanded="{{navOpen}}" style="position:absolute;top:32px;right:-14px;width:28px;height:28px;border-radius:50%;border:1px solid #e5e8eb;background:#fff;box-shadow:0 2px 6px rgba(10,25,47,.12);display:flex;align-items:center;justify-content:center;z-index:8;padding:0;color:#0a192f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="{{navChev}}"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<template data-sc="for" list="{{nav}}" as="n" hint-placeholder-count="8">
+<button title="{{n.label}}" aria-label="{{n.label}}" aria-current="{{n.cur}}" style="{{n.style}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="{{n.d}}" fill="currentColor"></path></svg><template data-sc="if" value="{{navOpen}}" hint-placeholder-val="{{ true }}"><span>{{n.label}}</span></template></button>
+</template>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px 40px;border-bottom:1px solid #eef0f2">
+<div style="font-size:14px;font-weight:600;color:#5c6e89">{{hdr.crumb}}<b style="color:#0a192f">Investor 360</b></div>
+<div style="flex:1"></div>
+<label style="display:flex;align-items:center;gap:8px;background:#f5f6fa;border-radius:12px;padding:0 14px;height:44px;width:320px;max-width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Global search" placeholder="Search Cases, PAN, Investor..." style="border:0;background:none;outline:none;font-size:14px;width:100%"></label>
+
+<div style="display:flex;align-items:center;gap:10px"><div style="width:40px;height:40px;border-radius:50%;background:#0a3a78;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">AK</div><div><div style="font-size:14px;font-weight:800">Arun Kumar</div><div style="font-size:12px;color:#5c6e89">Checker</div></div></div>
+</header>
+
+<div style="position:sticky;top:0;z-index:9;box-shadow:0 6px 16px rgba(10,25,47,.06)">
+<div style="position:relative">
+<template data-sc="if" value="{{so.unpinned}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Investor" style="background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:18px 40px;border-bottom:1px solid #eef0f2">
+<button class="btn" style="border-color:#e5e8eb;color:#0a192f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Back</button>
+<div style="width:44px;height:44px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-weight:800;color:#5c6e89">RM</div>
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 360px">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span title="{{hdr.full}}" style="font-size:18px;font-weight:800;color:#1a1414;line-height:1.3;max-width:340px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{hdr.clamp}};overflow:hidden">{{hdr.full}}</span>
+<template data-sc="if" value="{{hdr.canExpand}}" hint-placeholder-val="{{ false }}"><button onClick="{{hdr.toggleName}}" aria-expanded="{{hdr.nameOpen}}" aria-label="{{hdr.nameBtn}}" title="{{hdr.nameBtn}}" style="width:26px;height:26px;border-radius:50%;border:1px solid #e5e8eb;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#0a192f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="{{hdr.nameChev}}"><path d="M6 9l6 6 6-6"></path></svg></button></template>
+<template data-sc="for" list="{{hdr.ents}}" as="e" hint-placeholder-count="2"><span style="{{e.style}}">{{e.l}}</span></template></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;color:#5c6e89;font-weight:500"><span class="tag" style="background:#f5f5f5;font-weight:700;color:#0a192f">{{hdr.type}}</span><span>PAN: {{hdr.pan}}</span><span>Customer ID: {{hdr.cid}}</span><span>Investor since: Mar 2016</span></div>
+</div>
+<div style="position:relative;display:flex;align-items:center;gap:16px;padding-left:20px;border-left:1px solid #eef0f2">
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+<button class="lnk" onClick="{{riskPopToggle}}" aria-expanded="{{riskPop}}" style="display:flex;align-items:center;gap:4px">Profile Risk Rating<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></button>
+<span class="chip High">● High <span title="Composite risk score 3.2 of 4" aria-hidden="true" style="width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:11px">i</span></span>
+</div>
+<svg width="104" height="62" viewBox="0 0 150 84" role="img" aria-label="Composite risk score 3.2 of 4"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#be2a2a"></stop><stop offset="1" stop-color="#ef7f1a"></stop></linearGradient></defs><path d="M12 78a63 63 0 0 1 126 0" fill="none" stroke="#eef0f2" stroke-width="13" stroke-linecap="round"></path><path d="M12 78a63 63 0 0 1 112-40" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round"></path><text x="75" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#b3261e" font-family="Mulish">3.2</text></svg>
+<template data-sc="if" value="{{riskPop}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Profile risk rating" style="position:absolute;top:calc(100% + 10px);right:0;width:360px;max-width:80vw;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:16px;display:flex;flex-direction:column;gap:10px;z-index:25">
+<div style="display:flex;align-items:center"><b style="font-size:15px">Composite risk score · 3.2 / 4</b><div style="flex:1"></div><button aria-label="Close" onClick="{{riskPopToggle}}" style="border:0;background:none;font-size:18px;color:#5c6e89">✕</button></div>
+<div style="font-size:13px;color:#b3261e;font-weight:600">▲ 0.7 since last review (Aug 2024)</div>
+<div class="grp"><template data-sc="for" list="{{riskCalc}}" as="r" hint-placeholder-count="6"><div class="kv" style="grid-template-columns:1fr auto auto"><span class="k">{{r.0}}</span><span>{{r.1}}</span><b style="color:#b3261e">{{r.2}}</b></div></template></div>
+</div>
+</template>
+</div>
+</section>
+</template>
+<template data-sc="if" value="{{so.pinned}}" hint-placeholder-val="{{ false }}">
+<div aria-label="Investor (collapsed)" style="background:#fff;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 40px;border-bottom:1px solid #eef0f2">
+<button title="{{hdr.backTitle}}" style="display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font-size:14px;font-weight:800;color:#0a192f;flex:none"><span style="width:36px;height:36px;border-radius:50%;background:#fff4e0;border:1px solid #f8c98a;display:flex;align-items:center;justify-content:center;color:#e77817"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8l-4 4 4 4M8 12h8"></path></svg></span>Back</button>
+<span aria-hidden="true" style="width:1px;align-self:stretch;background:#eef0f2;margin:4px 0"></span>
+<div style="width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-weight:800;color:#5c6e89;flex:none">RM</div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:0 1 auto">
+<span style="display:flex;align-items:center;gap:8px;white-space:nowrap"><span title="{{hdr.full}}" style="font-size:16px;font-weight:800;color:#1a1414">{{hdr.short}}</span><template data-sc="for" list="{{hdr.ents}}" as="e" hint-placeholder-count="2"><span style="{{e.styleS}}">{{e.l}}</span></template></span>
+<span style="font-size:13px;color:#5c6e89;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{hdr.type}} · PAN: {{hdr.pan}}</span>
+</div>
+<span aria-hidden="true" style="width:1px;align-self:stretch;background:#eef0f2;margin:4px 0"></span>
+<div role="group" aria-label="Sub-operation filter" style="flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
+<template data-sc="for" list="{{so.tiles}}" as="o" hint-placeholder-count="4"><button onClick="{{o.toggle}}" aria-pressed="{{o.on}}" aria-label="{{o.aria}}" style="{{o.chipC}}"><i style="{{o.dotC}}"></i>{{o.code}}<span style="{{o.tickC}}">✓</span></button></template>
+<template data-sc="if" value="{{so.any}}" hint-placeholder-val="{{ false }}"><button class="lnk" style="font-size:13px;white-space:nowrap;flex:none" onClick="{{so.clear}}">Show all</button></template>
+</div>
+<span aria-hidden="true" style="width:1px;align-self:stretch;background:#eef0f2;margin:4px 0"></span>
+<div style="position:relative;display:flex;align-items:center;gap:14px;flex:none">
+<button class="lnk" onClick="{{riskPopToggle}}" aria-expanded="{{riskPop}}" style="display:flex;align-items:center;gap:4px;font-weight:700">Profile Risk Rating<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></button>
+<span title="Composite risk score 3.2 of 4 · High" style="font-size:26px;font-weight:900;color:#b3261e;line-height:1">3.2</span>
+<template data-sc="if" value="{{riskPop}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Profile risk rating" style="position:absolute;top:calc(100% + 14px);right:0;width:360px;max-width:80vw;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:16px;display:flex;flex-direction:column;gap:10px;z-index:25">
+<div style="display:flex;align-items:center"><b style="font-size:15px">Composite risk score · 3.2 / 4 · High</b><div style="flex:1"></div><button aria-label="Close" onClick="{{riskPopToggle}}" style="border:0;background:none;font-size:18px;color:#5c6e89">✕</button></div>
+<div style="font-size:13px;color:#b3261e;font-weight:600">▲ 0.7 since last review (Aug 2024)</div>
+<div class="grp"><template data-sc="for" list="{{riskCalc}}" as="r" hint-placeholder-count="6"><div class="kv" style="grid-template-columns:1fr auto auto"><span class="k">{{r.0}}</span><span>{{r.1}}</span><b style="color:#b3261e">{{r.2}}</b></div></template></div>
+</div>
+</template>
+</div>
+</div>
+</template>
+</div>
+</div>
+
+<div style="padding:24px 40px 48px;display:flex;flex-direction:column;gap:24px;width:100%;min-width:0">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+<template data-sc="for" list="{{kpis}}" as="k" hint-placeholder-count="5">
+<div style="background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:4px">
+<div style="{{k.vstyle}}">{{k.v}}</div>
+<div style="font-size:14px;font-weight:600">{{k.l}}</div>
+<span style="align-self:flex-start;margin-top:4px;font-size:12px;font-weight:700;color:#dc6009;background:#fff8f6;border-radius:999px;padding:2px 8px">{{k.h}}</span>
+</div>
+</template>
+</div>
+
+<div class="card" style="gap:16px" ref="{{so.ref}}">
+<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 class="h3">Investment by sub-operation</h3><span class="sub">Since inception · {{subTotal}} invested across {{subCount}} sub-operations</span><div style="flex:1"></div><span style="font-size:13px;font-weight:600;color:#5c6e89">{{so.hint}}</span><template data-sc="if" value="{{so.any}}" hint-placeholder-val="{{ false }}"><button class="lnk" style="font-size:13px" onClick="{{so.clear}}">Show all</button></template></div>
+<div aria-hidden="true" style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:#eef0f2"><template data-sc="for" list="{{subops}}" as="o" hint-placeholder-count="4"><div style="{{o.seg}}"></div></template></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px">
+<template data-sc="for" list="{{so.tiles}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.toggle}}" aria-pressed="{{o.on}}" aria-label="{{o.aria}}" style="{{o.tile}}">
+<div style="display:flex;align-items:flex-start;gap:10px;width:100%"><div style="{{o.ibox}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{o.d}}" fill="currentColor"></path></svg></div><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">{{o.code}}</div><div style="font-size:13px;color:#5c6e89;font-weight:600">{{o.name}}</div></div><span style="{{o.check}}">✓</span></div>
+<div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;width:100%"><div style="flex:1"><div style="font-size:12px;font-weight:700;color:#5c6e89">Invested</div><div style="font-size:22px;font-weight:900;color:#1a1414">{{o.inv}}</div></div><span style="{{o.share}}">{{o.pct}}</span></div>
+<template data-sc="if" value="{{o.zero}}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;font-weight:700;color:#5c6e89;background:#f2f4f7;border-radius:10px;padding:10px 12px;line-height:1.4">{{o.zeroMsg}}</div></template>
+<template data-sc="if" value="{{o.has}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:4px;width:100%;font-size:13px;font-weight:600;color:#5c6e89">
+<div style="display:flex;justify-content:space-between;gap:8px"><span>Current</span><b style="color:#0a192f">{{o.cur}}</b></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span>Redeemed</span><b style="color:#0a192f">{{o.red}}</b></div>
+<div style="display:flex;justify-content:space-between;gap:8px"><span>Return</span><b style="{{o.retS}}">{{o.ret}}</b></div>
+</div></template>
+<div style="font-size:12px;font-weight:700;color:#5c6e89;border-top:1px solid #eef0f2;padding-top:8px;width:100%">{{o.meta}}</div>
+</button>
+</template>
+</div>
+</div>
+
+<div class="eb">Investor profile &amp; risk</div>
+<div class="card" style="flex-direction:row;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px;min-width:0">
+<h3 class="h3">Personal Details</h3>
+<div class="grp"><template data-sc="for" list="{{personal}}" as="r" hint-placeholder-count="8"><div class="kv"><span class="k">{{r.0}}</span><span>{{r.1}}</span><span></span></div></template></div>
+<div class="grp"><template data-sc="for" list="{{nominee}}" as="r" hint-placeholder-count="4"><div class="kv"><span class="k">{{r.0}}</span><span>{{r.1}}</span><a href="#connected">{{r.2}}</a></div></template></div>
+</div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px;min-width:0">
+<h3 class="h3">Contact Details</h3>
+<div class="grp"><template data-sc="for" list="{{contact}}" as="r" hint-placeholder-count="4"><div class="kv"><span class="k">{{r.0}}</span><span>{{r.1}}</span><a href="#">{{r.2}}</a></div></template></div>
+<h3 class="h3">Banking &amp; Transaction Details</h3>
+<div class="grp"><template data-sc="for" list="{{banks}}" as="r" hint-placeholder-count="4"><div class="kv"><span class="k">{{r.0}}</span><span>{{r.1}}</span><a href="#">View</a></div></template></div>
+<div style="display:flex;align-items:center;gap:8px"><h3 class="h3">Non-financial changes</h3><span class="badge">{{nftCount}}</span></div>
+<div class="grp"><template data-sc="for" list="{{nft}}" as="c" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-top:1px solid #f0f1f3;font-size:14px">
+<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>{{c.field}}</b><span style="font-size:12px;color:#5c6e89;font-weight:600">changed {{c.date}}</span></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-weight:600"><span style="color:#5c6e89;text-decoration:line-through">{{c.old}}</span><span aria-hidden="true" style="color:#5c6e89">→</span><span style="color:#0a192f">{{c.new}}</span></div></div>
+<a href="#" style="font-size:14px;font-weight:700">View</a></div></template></div>
+</div>
+<div style="flex:1 1 300px;max-width:400px;display:flex;flex-direction:column;gap:16px">
+<div style="border:1px solid #eef0f2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><h3 class="h3">Documents</h3><span class="badge">5</span><div style="flex:1"></div><button class="btn" style="min-height:32px">↑ Upload</button></div>
+<template data-sc="for" list="{{docs}}" as="d" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;border:1px solid #eef0f2;border-radius:12px;padding:10px 12px">
+<div style="width:32px;height:32px;border-radius:8px;background:#fff8f6;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc6009" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path></svg></div>
+<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800">{{d.0}}</div><div style="font-size:12px;color:#5c6e89;font-weight:600">{{d.1}}</div></div>
+<button aria-label="View {{d.0}}" style="border:0;background:none;padding:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button aria-label="Download {{d.0}}" style="border:0;background:none;padding:6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"></path></svg></button>
+</div>
+</template>
+<button class="lnk" style="align-self:flex-start">+ 1 more document</button>
+</div>
+<div style="border:1px solid #eef0f2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="h3">KYC Status</h3><span class="chip Low" style="padding:2px 8px;font-size:12px">✓ Updated</span></div>
+<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:-4px">Last updated 18 Sep 2024 · Source: KRA</div>
+<div class="grp"><template data-sc="for" list="{{kyc}}" as="r" hint-placeholder-count="8"><div class="kv" style="grid-template-columns:minmax(110px,44%) 1fr"><span class="k">{{r.0}}</span><span>{{r.1}}</span></div></template></div>
+</div>
+</div>
+</div>
+
+<div class="eb">Investment &amp; transaction overview</div>
+<div class="card">
+<template data-sc="if" value="{{so.any}}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff8f6;border:1px solid #f8d5b5;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;color:#0a192f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc6009" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg><span>Showing <b>{{so.label}}</b> data only, as selected in Investment by sub-operation.</span><button class="lnk" style="font-size:13px" onClick="{{so.clear}}">Show all sub-operations</button></div></template>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><h3 class="h3">Investment vs Redemption · 2025</h3><div style="flex:1"></div>
+<div class="seg" role="group" aria-label="Period"><template data-sc="for" list="{{periods}}" as="p" hint-placeholder-count="4"><button class="segb" style="{{p.style}}" onClick="{{p.pick}}">{{p.l}}</button></template></div></div>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;position:relative">
+<div class="seg" role="group" aria-label="Series"><template data-sc="for" list="{{modes}}" as="p" hint-placeholder-count="3"><button class="segb" style="{{p.style}}" onClick="{{p.pick}}">{{p.l}}</button></template></div>
+<button class="btn" style="min-height:34px;border-color:#e5e8eb;color:#0a192f" aria-expanded="{{tt.open}}" onClick="{{tt.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Transaction types: {{tt.label}} <span style="font-size:12px">▾</span></button>
+<div style="flex:1"></div>
+<span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:#073b78;display:inline-block"></i>Investment</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:#ef7f1a;display:inline-block"></i>Redemption</span>
+<template data-sc="if" value="{{tt.open}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Filter transaction types" style="position:absolute;top:44px;left:0;z-index:15;width:640px;max-width:100%;max-height:440px;overflow:auto;background:#fff;border:1px solid #e5e8eb;border-radius:14px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:14px;display:flex;flex-wrap:wrap;gap:16px">
+<template data-sc="for" list="{{tt.groups}}" as="g" hint-placeholder-count="2">
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px"><span style="{{g.dot}}"></span><b style="font-size:13px;text-transform:uppercase;letter-spacing:.04em">{{g.l}}</b><div style="flex:1"></div><button class="lnk" style="font-size:12px" onClick="{{g.all}}">{{g.allLabel}}</button></div>
+<template data-sc="for" list="{{g.items}}" as="it" hint-placeholder-count="6"><button role="checkbox" aria-checked="{{it.on}}" onClick="{{it.pick}}" style="display:flex;align-items:center;gap:8px;border:0;background:none;padding:5px 2px;font-size:14px;font-weight:600;color:#0a192f;text-align:left"><span style="{{it.box}}">{{it.tick}}</span><b style="width:50px;flex:none;font-size:12px;color:#5c6e89">{{it.code}}</b>{{it.l}}</button></template>
+</div>
+</template>
+<div style="flex-basis:100%;display:flex;align-items:center;gap:12px"><span style="font-size:12px;color:#5c6e89;font-weight:600">{{tt.nft}}</span><div style="flex:1"></div><button class="btn btnp" style="min-height:32px" onClick="{{tt.toggle}}">Done</button></div>
+</div>
+</template>
+</div>
+<div style="border:1px solid #eef0f2;border-radius:16px;padding:20px 16px 12px;display:flex;gap:6px;align-items:flex-end;height:270px;position:relative;overflow-x:auto">
+<template data-sc="for" list="{{months}}" as="m" hint-placeholder-count="12">
+<div onMouseEnter="{{m.enter}}" onMouseLeave="{{m.leave}}" style="flex:1 0 34px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;position:relative;border-radius:8px;{{m.bg}}">
+<template data-sc="if" value="{{m.tip}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);background:#0a192f;color:#fff;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;white-space:nowrap;z-index:2">{{m.tipText}}</div></template>
+<div style="display:flex;gap:4px;align-items:flex-end;height:190px"><div style="{{m.inv}}"></div><div style="{{m.red}}"></div></div>
+<div style="font-size:12px;color:#5c6e89;font-weight:600">{{m.m}}</div>
+</div>
+</template>
+</div>
+<div style="font-size:13px;color:#5c6e89;font-weight:600">Showing {{tt.showing}} · totals for the period: invested <b style="color:#073b78">{{tt.ti}}</b>, redeemed <b style="color:#dc6009">{{tt.tr}}</b></div>
+</div>
+
+<div class="card">
+<template data-sc="if" value="{{so.any}}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff8f6;border:1px solid #f8d5b5;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;color:#0a192f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc6009" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg><span>Showing <b>{{so.label}}</b> data only, as selected in Investment by sub-operation.</span><button class="lnk" style="font-size:13px" onClick="{{so.clear}}">Show all sub-operations</button></div></template>
+<div role="tablist" aria-label="Investment view" style="display:flex;flex-wrap:wrap;border-bottom:1px solid #eef0f2;align-items:center">
+<template data-sc="for" list="{{ivTabs}}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.l}} <span style="{{t.bstyle}}">{{t.c}}</span></button></template>
+</div>
+
+<template data-sc="if" value="{{iv.isTx}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5c6e89">From<input type="date" value="{{iv.from}}" onChange="{{iv.onFrom}}" style="height:38px;border:1px solid #e5e8eb;border-radius:10px;padding:0 10px;font-size:14px;color:#0a192f"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5c6e89">To<input type="date" value="{{iv.to}}" onChange="{{iv.onTo}}" style="height:38px;border:1px solid #e5e8eb;border-radius:10px;padding:0 10px;font-size:14px;color:#0a192f"></label>
+<button class="lnk" style="margin-bottom:10px" onClick="{{iv.clearDates}}">Clear dates</button>
+<div style="flex:1"></div><button class="btn">Export</button>
+</div>
+<div style="overflow-x:auto;border:1px solid #eef0f2;border-radius:12px"><table class="tbl"><thead><tr><th>Date · Txn ID</th><th>Type</th><th>Scheme · Folio</th><th>Broker · Mode</th><th style="text-align:right">Units</th><th style="text-align:right">Amount</th></tr></thead><tbody>
+<template data-sc="for" list="{{iv.txns}}" as="t" hint-placeholder-count="8"><tr><td style="white-space:nowrap">{{t.date}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">{{t.id}}</div></td><td><span class="tag">{{t.type}}</span></td><td>{{t.scheme}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">Folio {{t.folio}}</div></td><td>{{t.broker}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">{{t.mode}}</div></td><td style="text-align:right">{{t.units}}</td><td style="{{t.astyle}}">{{t.amt}}</td></tr></template>
+</tbody></table>
+<template data-sc="if" value="{{iv.noTx}}" hint-placeholder-val="{{ false }}"><div style="padding:24px;text-align:center;color:#5c6e89;font-size:14px;font-weight:600">No transactions in this date range.</div></template></div>
+<div style="font-size:13px;color:#5c6e89;font-weight:600">{{iv.txCount}}</div>
+</template>
+
+<template data-sc="if" value="{{iv.isScheme}}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;align-items:center;gap:8px;border:1px solid #e5e8eb;border-radius:10px;padding:0 12px;height:40px;max-width:440px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search schemes" placeholder="Search schemes by name or AMC..." value="{{query}}" onInput="{{onQuery}}" style="border:0;outline:none;font-size:14px;width:100%"></label>
+<template data-sc="for" list="{{schemes}}" as="s" hint-placeholder-count="5">
+<div style="{{s.box}}">
+<button onClick="{{s.toggle}}" aria-expanded="{{s.open}}" style="width:100%;display:flex;align-items:center;gap:16px;padding:16px 20px;border:0;background:#fff;text-align:left;flex-wrap:wrap">
+<div style="width:36px;height:36px;border-radius:10px;background:#f5f6fa;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"></path></svg></div>
+<div style="flex:1 1 220px;min-width:0"><div style="font-size:14px;font-weight:800">{{s.title}}</div><div style="font-size:13px;color:#5c6e89;font-weight:500;margin-top:2px">{{s.sub}}</div></div>
+<div style="width:120px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">INVESTED</div><div style="font-size:14px;font-weight:700">{{s.inv}}</div></div>
+<div style="width:120px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">CURRENT</div><div style="font-size:14px;font-weight:700">{{s.cur}}</div></div>
+<div style="width:90px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">RETURNS</div><div style="{{s.rstyle}}">{{s.ret}}</div></div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true" style="{{s.chev}}"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+<template data-sc="if" value="{{s.open}}" hint-placeholder-val="{{ false }}">
+<div style="background:#f8fafc;padding:16px 20px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #eef0f2">
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700">Transactions <span class="badge" style="background:#dc6009;color:#fff">{{s.hcount}}</span></div>
+<div style="overflow-x:auto;border:1px solid #eef0f2;border-radius:12px;background:#fff"><table class="tbl"><thead><tr><th>Date · Type</th><th>Folio · Bank account</th><th>Broker</th><th style="text-align:right">Units · Price / unit</th><th style="text-align:right">Amount</th></tr></thead><tbody>
+<template data-sc="for" list="{{s.hist}}" as="h" hint-placeholder-count="3"><tr><td><div style="white-space:nowrap">{{h.date}}</div><div style="margin-top:4px"><span class="tag">{{h.type}}</span></div></td><td>{{h.folio}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">{{h.bank}}</div></td><td>{{h.broker}}</td><td style="text-align:right">{{h.units}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">@ {{h.nav}}</div></td><td style="text-align:right;font-weight:800">{{h.amt}}</td></tr></template>
+</tbody></table></div>
+</div>
+</template>
+</div>
+</template>
+<template data-sc="if" value="{{noSchemes}}" hint-placeholder-val="{{ false }}"><div style="padding:24px;text-align:center;color:#5c6e89;font-size:14px;font-weight:600">No schemes match “{{query}}”</div></template>
+</template>
+
+<template data-sc="if" value="{{iv.isFolio}}" hint-placeholder-val="{{ false }}">
+<template data-sc="for" list="{{folios}}" as="f" hint-placeholder-count="3">
+<div style="{{f.box}}">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;display:flex;align-items:center;gap:16px;padding:16px 20px;border:0;background:#fff;text-align:left;flex-wrap:wrap">
+<div style="width:36px;height:36px;border-radius:10px;background:#fff8f6;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc6009" stroke-width="2" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"></path></svg></div>
+<div style="flex:1 1 220px;min-width:0"><div style="font-size:14px;font-weight:800">Folio {{f.no}}</div><div style="font-size:13px;color:#5c6e89;font-weight:500;margin-top:2px">{{f.amc}} · Folio created {{f.created}} · {{f.count}}</div></div>
+<div style="width:120px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">INVESTED</div><div style="font-size:14px;font-weight:700">{{f.inv}}</div></div>
+<div style="width:120px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">CURRENT</div><div style="font-size:14px;font-weight:700">{{f.cur}}</div></div>
+<div style="width:90px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">RETURNS</div><div style="{{f.rstyle}}">{{f.ret}}</div></div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true" style="{{f.chev}}"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+<template data-sc="if" value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<div style="background:#f8fafc;padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;border-top:1px solid #eef0f2">
+<template data-sc="for" list="{{f.lines}}" as="ln" hint-placeholder-count="3">
+<div style="background:#fff;border:1px solid #eef0f2;border-radius:12px;overflow:hidden">
+<button onClick="{{ln.toggle}}" aria-expanded="{{ln.open}}" style="width:100%;display:flex;align-items:center;gap:14px;padding:12px 16px;border:0;background:#fff;text-align:left;flex-wrap:wrap">
+<div style="flex:1 1 220px;min-width:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:14px;font-weight:800">{{ln.scheme}}</span><span style="{{ln.typeStyle}}">{{ln.type}}</span><template data-sc="if" value="{{ln.alsoIn}}" hint-placeholder-val="{{ false }}"><span class="pm">{{ln.alsoText}}</span></template></div><div style="font-size:13px;color:#5c6e89;font-weight:600;margin-top:3px">Investment started {{ln.start}} · {{ln.txc}}</div></div>
+<div style="width:110px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">INVESTED</div><div style="font-size:14px;font-weight:700">{{ln.inv}}</div></div>
+<div style="width:110px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">CURRENT</div><div style="font-size:14px;font-weight:700">{{ln.cur}}</div></div>
+<div style="width:80px;text-align:right"><div style="font-size:12px;font-weight:700;color:#5c6e89">RETURNS</div><div style="{{ln.rstyle}}">{{ln.ret}}</div></div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5c6e89" stroke-width="2" aria-hidden="true" style="{{ln.chev}}"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+<template data-sc="if" value="{{ln.open}}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x:auto;border-top:1px solid #eef0f2"><table class="tbl"><thead><tr><th>Date · Type</th><th>Bank account · Broker</th><th style="text-align:right">Units · Price / unit</th><th style="text-align:right">Amount</th></tr></thead><tbody>
+<template data-sc="for" list="{{ln.tx}}" as="h" hint-placeholder-count="3"><tr><td><div style="white-space:nowrap">{{h.date}}</div><div style="margin-top:4px"><span class="tag">{{h.type}}</span></div></td><td>{{h.bank}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">{{h.broker}}</div></td><td style="text-align:right">{{h.units}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">@ {{h.nav}}</div></td><td style="text-align:right;font-weight:800">{{h.amt}}</td></tr></template>
+</tbody></table></div>
+</template>
+</div>
+</template>
+</div>
+</template>
+</div>
+</template>
+</template>
+</div>
+
+<div class="eb" id="connected">Connected accounts</div>
+<div class="card">
+<div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+<div><div style="display:flex;align-items:center;gap:8px"><h3 class="h3">Connected Accounts &amp; Relationships</h3><span class="badge">{{ca.count}}</span></div><p class="sub" style="margin-top:4px">Hover a person to see how they connect to Rajesh K. Malhotra. Click a person to see their details on the right.</p></div>
+<div style="flex:1"></div>
+<div class="seg" role="group" aria-label="View"><template data-sc="for" list="{{ca.views}}" as="v" hint-placeholder-count="2"><button class="segb" aria-pressed="{{v.on}}" style="{{v.style}}" onClick="{{v.pick}}">{{v.l}}</button></template></div>
+</div>
+<div style="{{ca.bodyStyle}}">
+<template data-sc="if" value="{{ca.full}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px"><h3 class="h3" style="font-size:18px">Relationship network · Rajesh K. Malhotra</h3><div style="flex:1"></div><button class="btn" onClick="{{ca.toggleFull}}">✕ Exit full view</button></div></template>
+<div style="background:#f8fafc;border:1px solid #eef0f2;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="width:104px;flex:none;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5c6e89">Relationship</span>
+<template data-sc="for" list="{{ca.rels}}" as="t" hint-placeholder-count="7"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.l}}<span style="{{t.bstyle}}">{{t.c}}</span></button></template>
+<div style="display:flex;gap:8px;align-items:center;margin-left:12px"><span style="font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5c6e89">Depth</span><div class="seg" role="group" aria-label="Depth in levels" title="Levels of connection from Rajesh"><template data-sc="for" list="{{ca.depths}}" as="d" hint-placeholder-count="3"><button class="segb" style="{{d.style}}" onClick="{{d.pick}}">{{d.l}}</button></template></div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="width:104px;flex:none;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5c6e89">Risk</span><template data-sc="for" list="{{ca.riskToggles}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}"><i style="{{t.dot}}"></i>{{t.l}}</button></template></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%"><span style="width:104px;flex:none;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5c6e89">Screening</span><template data-sc="for" list="{{ca.flagToggles}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}"><span style="background:#b3261e;color:#fff;border-radius:999px;padding:2px 7px;font-size:12px;font-weight:900">{{t.c}}</span>{{t.l}}</button></template></div>
+<div style="flex:1"></div><template data-sc="if" value="{{ca.anyFilter}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ca.clearAll}}">Clear all filters</button></template>
+</div>
+</div>
+
+<div style="{{ca.rowStyle}}">
+
+<div style="{{ca.mainStyle}}">
+<template data-sc="if" value="{{ca.isMap}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #eef0f2;font-size:12px;font-weight:600;color:#5c6e89">
+<b style="font-size:14px;color:#0a192f">Relationship network</b>
+<span style="display:flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a192f" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>Individual</span>
+<span style="display:flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a192f" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M2 21h20"></path></svg>Non-individual</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:22px;border-top:2px solid #7c8aa0;display:inline-block"></i>IPRU records</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:22px;border-top:2px dashed #7c8aa0;display:inline-block"></i>External source</span>
+<span style="display:flex;align-items:center;gap:6px"><i style="width:22px;border-top:3px solid #e77817;display:inline-block"></i>Route to selected</span>
+<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Ring colour = risk rating:<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;border:2px solid #b3261e;display:inline-block"></i>High</span><span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;border:2px solid #e77817;display:inline-block"></i>Medium</span><span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;border:2px solid #1e7a4c;display:inline-block"></i>Low</span><span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;border:2px solid #3f4652;background:#eef0f2;display:inline-block"></i>Dark grey · not an IPRU investor (no rating)</span></span>
+<div style="flex:1"></div>
+</div>
+<div ref="{{ca.vpRef}}" onMouseDown="{{ca.down}}" onMouseMove="{{ca.move}}" onMouseUp="{{ca.up}}" onMouseLeave="{{ca.up}}" style="{{ca.vpStyle}}">
+<div style="{{ca.layer}}">
+<template data-sc="for" list="{{ca.edges}}" as="e" hint-placeholder-count="12"><div class="edge" style="{{e.style}}"></div></template>
+<template data-sc="for" list="{{ca.nodes}}" as="n" hint-placeholder-count="12">
+<button class="node" aria-label="{{n.aria}}" onClick="{{n.pick}}" onMouseEnter="{{n.enter}}" onMouseLeave="{{n.leave}}" onFocus="{{n.enter}}" onBlur="{{n.leave}}" style="{{n.style}}"><template data-sc="if" value="{{n.org}}" hint-placeholder-val="{{ false }}"><svg width="52%" height="52%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"></path></svg></template><template data-sc="if" value="{{n.ind}}" hint-placeholder-val="{{ true }}"><svg width="52%" height="52%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></template></button>
+<div class="nl" style="{{n.lstyle}}"><div style="font-weight:800;color:#0a192f">{{n.short}}</div><div style="color:#5c6e89;font-weight:600">{{n.role}}</div></div>
+<template data-sc="if" value="{{n.hasFl}}" hint-placeholder-val="{{ false }}"><div style="{{n.fwrap}}" aria-hidden="true"><template data-sc="for" list="{{n.fl}}" as="b" hint-placeholder-count="2"><span title="{{b.t}}" style="background:#b3261e;color:#fff;border-radius:4px;padding:2px 5px;font-size:11px;font-weight:900;line-height:13px">{{b.c}}</span></template></div></template>
+<template data-sc="if" value="{{n.hasMore}}" hint-placeholder-val="{{ false }}"><button onClick="{{n.expand}}" aria-label="{{n.moreAria}}" style="{{n.moreStyle}}">{{n.moreLabel}}</button></template>
+</template>
+</div>
+<template data-sc="if" value="{{pop.show}}" hint-placeholder-val="{{ false }}">
+<div role="tooltip" style="{{pop.style}}">
+<div style="display:flex;align-items:center;gap:8px"><div style="{{pop.avatar}}"><template data-sc="if" value="{{pop.org}}" hint-placeholder-val="{{ false }}"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"></path></svg></template><template data-sc="if" value="{{pop.ind}}" hint-placeholder-val="{{ true }}"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></template></div>
+<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:800">{{pop.name}}</div><div style="font-size:12px;color:#5c6e89;font-weight:600">{{pop.typeLabel}} · {{pop.degree}}</div></div><span class="chip {{pop.risk}}" style="padding:2px 8px;font-size:12px">● {{pop.risk}}</span></div>
+<div style="font-size:12px;font-weight:800;color:#dc6009;letter-spacing:.05em;text-transform:uppercase">{{pop.heading}}</div>
+<template data-sc="if" value="{{pop.ctx}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:-4px">{{pop.ctxText}}</div></template>
+<template data-sc="for" list="{{pop.routes}}" as="rt" hint-placeholder-count="1">
+<div style="border:1px solid #eef0f2;border-radius:10px;padding:8px 10px;background:#fff;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:12px;font-weight:700;color:#5c6e89">{{rt.label}}</div>
+<div style="font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:#dc6009;flex:none"></span>Rajesh K. Malhotra</div>
+<template data-sc="for" list="{{rt.hops}}" as="h" hint-placeholder-count="2"><div style="margin-left:4px;border-left:2px solid #e5e8eb;padding:0 0 4px 12px"><div style="font-size:13px;font-weight:800">→ {{h.to}} <span style="color:#5c6e89;font-weight:600">· {{h.role}}</span></div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px"><template data-sc="for" list="{{h.params}}" as="m" hint-placeholder-count="2"><span class="pm">{{m}}</span></template></div><div style="{{h.srcStyle}}">{{h.src}}</div><template data-sc="if" value="{{h.art}}" hint-placeholder-val="{{ false }}"><div style="margin-top:4px;background:#f8fafc;border:1px solid #eef0f2;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600"><div style="font-weight:800;color:#0a192f">“{{h.artTitle}}”</div><div style="color:#5c6e89">{{h.artMeta}}</div></div></template></div></template>
+</div>
+</template>
+<template data-sc="if" value="{{pop.hasMoreRoutes}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#5c6e89;font-weight:600">{{pop.moreRoutes}}</div></template>
+<template data-sc="if" value="{{pop.hasFlags}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:4px;flex-wrap:wrap"><template data-sc="for" list="{{pop.flags}}" as="f" hint-placeholder-count="1"><span class="chip High" style="padding:2px 8px;font-size:12px">⚑ {{f}}</span></template></div></template>
+<div style="font-size:12px;color:#5c6e89;font-weight:600;border-top:1px solid #eef0f2;padding-top:8px">{{pop.foot}}</div>
+</div>
+</template>
+<div style="position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:auto auto;gap:12px;align-items:end;z-index:6">
+<div></div>
+<div style="display:flex;flex-direction:column;border:1px solid #e5e8eb;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(10,25,47,.1)"><button onClick="{{ca.zoomIn}}" aria-label="Zoom in" title="Zoom in" style="width:40px;height:40px;border:0;background:#fff;font-size:20px;font-weight:700;color:#0a192f">+</button><button onClick="{{ca.zoomOut}}" aria-label="Zoom out" title="Zoom out" style="width:40px;height:40px;border:0;border-top:1px solid #e5e8eb;background:#fff;font-size:20px;font-weight:700;color:#0a192f">−</button></div>
+<button onClick="{{ca.recenter}}" aria-label="Recentre on Rajesh K. Malhotra" title="Back to main account" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:10px;border:1px solid #f3b27a;background:#fff;font-size:14px;font-weight:800;color:#dc6009;box-shadow:0 2px 8px rgba(10,25,47,.1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><path d="M12 1v3M12 20v3M1 12h3M20 12h3"></path></svg>Rajesh</button>
+<button onClick="{{ca.toggleFull}}" aria-label="{{ca.fullLabel}}" title="{{ca.fullLabel}}" style="width:40px;height:40px;border-radius:10px;border:1px solid #e5e8eb;background:#fff;display:flex;align-items:center;justify-content:center;color:#0a192f;box-shadow:0 2px 8px rgba(10,25,47,.1)"><template data-sc="if" value="{{ca.notFull}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></template><template data-sc="if" value="{{ca.full}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg></template></button>
+</div>
+<div style="position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;color:#5c6e89;background:rgba(255,255,255,.85);border-radius:8px;padding:4px 8px">Drag to move · {{ca.zoomLabel}}</div>
+</div>
+</template>
+<template data-sc="if" value="{{ca.isList}}" hint-placeholder-val="{{ false }}">
+<div style="overflow:auto;max-height:100%">
+<table class="tbl"><thead><tr><th>Account</th><th>Relationship</th><th>Matched on</th><th>Risk · Screening</th></tr></thead><tbody>
+<template data-sc="for" list="{{ca.rows}}" as="r" hint-placeholder-count="10">
+<tr onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="{{r.trstyle}}">
+<td><button onClick="{{r.pick}}" style="border:0;background:none;padding:0;text-align:left;display:flex;align-items:center;gap:8px"><span style="{{r.ico}}"><template data-sc="if" value="{{r.org}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M2 21h20"></path></svg></template><template data-sc="if" value="{{r.ind}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></template></span><span><span style="display:block;font-size:14px;font-weight:800;text-decoration:underline;color:#0a192f">{{r.name}}</span><span style="display:block;font-size:12px;color:#4f6dd0;font-weight:600">PAN: {{r.pan}}</span></span></button></td>
+<td>{{r.rel}}<div style="margin-top:4px"><span class="tag">{{r.degree}}</span></div></td>
+<td><div style="display:flex;gap:4px;flex-wrap:wrap"><template data-sc="for" list="{{r.params}}" as="m" hint-placeholder-count="2"><span class="pm">{{m}}</span></template></div><div style="{{r.srcStyle}}">{{r.src}}</div></td>
+<td><span class="chip {{r.risk}}">● {{r.risk}}</span><div style="{{r.fstyle}};margin-top:6px;font-size:13px">{{r.flagText}}</div></td>
+</tr>
+</template>
+</tbody></table>
+<template data-sc="if" value="{{ca.noRows}}" hint-placeholder-val="{{ false }}"><div style="padding:24px;text-align:center;color:#5c6e89;font-size:14px;font-weight:600">No connections match these filters.</div></template>
+</div>
+</template>
+</div>
+
+<div style="{{ca.profStyle}}">
+<template data-sc="if" value="{{p.isMain}}" hint-placeholder-val="{{ true }}">
+<div><div style="font-size:12px;font-weight:800;color:#dc6009;letter-spacing:.05em;text-transform:uppercase">Connection summary</div><div style="font-size:15px;font-weight:800;margin-top:2px">Rajesh K. Malhotra’s network</div><div style="font-size:12px;color:#5c6e89;font-weight:600">{{sm.scope}}</div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<template data-sc="for" list="{{sm.tiles}}" as="t" hint-placeholder-count="4"><div style="background:#f8fafc;border:1px solid #eef0f2;border-radius:12px;padding:10px 12px"><div style="{{t.vstyle}}">{{t.v}}</div><div style="font-size:12px;font-weight:700;color:#5c6e89">{{t.l}}</div></div></template>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:800">Screening flags in the network</div>
+<template data-sc="for" list="{{sm.flags}}" as="f" hint-placeholder-count="5"><button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><span style="background:#b3261e;color:#fff;border-radius:999px;padding:1px 6px;font-size:12px;font-weight:900;min-width:26px;text-align:center">{{f.c}}</span><span style="flex:1;text-align:left">{{f.l}}</span><b>{{f.n}}</b></button></template></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:800">Needs attention</div>
+<template data-sc="for" list="{{sm.top}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" style="display:flex;align-items:center;gap:8px;border:1px solid #eef0f2;background:#fff;border-radius:10px;padding:8px 10px;text-align:left"><span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:800;color:#0a192f">{{t.name}}</span><span style="display:block;font-size:12px;color:#5c6e89;font-weight:600">{{t.sub}}</span></span><span style="display:flex;gap:3px"><template data-sc="for" list="{{t.fl}}" as="b" hint-placeholder-count="2"><span style="background:#b3261e;color:#fff;border-radius:4px;padding:1px 4px;font-size:11px;font-weight:900">{{b}}</span></template></span></button></template></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:800">By relationship</div>
+<div class="grp"><template data-sc="for" list="{{sm.rels}}" as="r" hint-placeholder-count="6"><div class="kv" style="grid-template-columns:1fr auto"><span class="k">{{r.0}}</span><b>{{r.1}}</b></div></template></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:13px;font-weight:800">Composition &amp; sources</div>
+<div class="grp"><template data-sc="for" list="{{sm.comp}}" as="r" hint-placeholder-count="6"><div class="kv" style="grid-template-columns:1fr auto"><span class="k">{{r.0}}</span><b>{{r.1}}</b></div></template></div></div>
+</template>
+<template data-sc="if" value="{{p.notMain}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="{{p.ctxStyle}}">{{p.ctx}}</span><div style="flex:1"></div><button class="lnk" onClick="{{ca.backToMain}}">← Network summary</button></div>
+<div style="border:1px solid #eef0f2;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff;box-shadow:0 1px 3px rgba(10,25,47,.06)">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="{{p.avatar}}"><template data-sc="if" value="{{p.org}}" hint-placeholder-val="{{ false }}"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"></path></svg></template><template data-sc="if" value="{{p.ind}}" hint-placeholder-val="{{ true }}"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></template></div>
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800;color:#1a1414">{{p.name}}</div><div style="font-size:13px;color:#5c6e89;font-weight:600">{{p.typeLabel}}</div></div>
+<template data-sc="if" value="{{p.inv}}" hint-placeholder-val="{{ true }}"><div style="text-align:right;flex:none"><div style="font-size:11px;font-weight:700;color:#5c6e89">Profile risk rating</div><div style="{{p.rateStyle}}">{{p.rate}}</div><div style="{{p.rateLblStyle}}">{{p.risk}}</div></div></template>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><template data-sc="for" list="{{p.ents}}" as="e" hint-placeholder-count="1"><span style="display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid #c7d2e6;background:#f2f5fb;color:#073b78">{{e}}</span></template><span style="{{p.invStyle}}">{{p.invLabel}}</span><template data-sc="for" list="{{p.flags}}" as="f" hint-placeholder-count="1"><span class="chip High" style="padding:2px 8px">⚑ {{f}}</span></template></div>
+<template data-sc="if" value="{{p.inv}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;color:#5c6e89">Sub-operations</span><template data-sc="for" list="{{p.subs}}" as="o" hint-placeholder-count="2"><span style="{{o.style}}">{{o.code}}</span></template></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #eef0f2;border-radius:10px;overflow:hidden"><template data-sc="for" list="{{p.stats}}" as="t" hint-placeholder-count="4"><div style="padding:6px 8px;border-left:1px solid #eef0f2;min-width:0"><div style="font-size:11px;font-weight:700;color:#5c6e89;white-space:nowrap">{{t.l}}</div><div style="{{t.vs}}">{{t.v}}</div></div></template></div>
+<button class="btn" style="min-height:32px;align-self:flex-start;font-size:13px">Open Investor 360 ↗</button>
+</template>
+<template data-sc="if" value="{{p.nonInv}}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#5c6e89;font-weight:600;background:#f5f5f5;border-radius:10px;padding:8px 10px">Not an IPRU investor, so there is no risk rating or investment data. Details recorded for this role are below.</div></template>
+</div>
+<div style="background:#fff8f6;border:1px solid #f3b27a;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:12px;font-weight:800;color:#dc6009;letter-spacing:.05em;text-transform:uppercase">How connected to Rajesh K. Malhotra</div>
+<div style="font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:#dc6009;flex:none"></span>Rajesh K. Malhotra <span style="color:#5c6e89;font-weight:600">· main account</span></div>
+<template data-sc="for" list="{{p.hops}}" as="h" hint-placeholder-count="2"><div style="margin-left:4px;border-left:2px solid #f3b27a;padding:0 0 4px 12px"><div style="font-size:13px;font-weight:800">→ {{h.to}} <span style="color:#5c6e89;font-weight:600">· {{h.role}}</span></div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;align-items:center"><span style="font-size:12px;color:#5c6e89;font-weight:600">matched on</span><template data-sc="for" list="{{h.params}}" as="m" hint-placeholder-count="2"><span class="pm">{{m}}</span></template></div><div style="{{h.srcStyle}}">{{h.src}}</div><template data-sc="if" value="{{h.art}}" hint-placeholder-val="{{ false }}"><div style="margin-top:4px;background:#fff;border:1px solid #eef0f2;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600"><div style="font-weight:800;color:#0a192f">“{{h.artTitle}}”</div><div style="color:#5c6e89">{{h.artMeta}}</div><a href="{{h.artUrl}}" target="_blank" rel="noopener noreferrer">Open source ↗</a></div></template></div></template>
+<template data-sc="if" value="{{p.hasAlt}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#5c6e89;font-weight:600">{{p.alt}}</div></template>
+</div>
+<div style="font-size:12px;font-weight:800;color:#5c6e89;letter-spacing:.05em;text-transform:uppercase">Basic profile</div>
+<div class="grp"><template data-sc="for" list="{{p.rows}}" as="r" hint-placeholder-count="6"><div class="kv"><span class="k">{{r.0}}</span><span>{{r.1}}</span><span></span></div></template></div>
+</template>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="eb">Case / alert history</div>
+<div class="card">
+<template data-sc="if" value="{{so.any}}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff8f6;border:1px solid #f8d5b5;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;color:#0a192f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc6009" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg><span>Showing <b>{{so.label}}</b> data only, as selected in Investment by sub-operation.</span><button class="lnk" style="font-size:13px" onClick="{{so.clear}}">Show all sub-operations</button></div></template>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 class="h3">Case History</h3><span class="badge">{{caseTotal}}</span><template data-sc="if" value="{{activeAny}}" hint-placeholder-val="{{ true }}"><button onClick="{{showActive}}" title="Show open cases" style="display:inline-flex;align-items:center;gap:6px;border:1px solid #f5c2c0;background:#fff2f2;color:#b3261e;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800">● {{activeText}}</button></template><div style="flex:1"></div>
+<div class="seg" role="group" aria-label="Case status"><template data-sc="for" list="{{caseTabs}}" as="p" hint-placeholder-count="3"><button class="segb" style="{{p.style}}" onClick="{{p.pick}}">{{p.l}}</button></template></div>
+<button class="btn">View all cases</button></div>
+<div style="overflow-x:auto;border:1px solid #eef0f2;border-radius:12px"><table class="tbl"><thead><tr><th>Case / Alert ID</th><th>Alert</th><th>Risk · Sub-op</th><th>Case status</th><th>Created · Closed</th><th>Remarks</th></tr></thead><tbody>
+<template data-sc="for" list="{{cases}}" as="c" hint-placeholder-count="6"><tr>
+<td><a href="#" style="font-weight:800;color:#0a192f">{{c.id}}</a><div style="font-size:12px;color:#5c6e89">{{c.alt}}</div></td>
+<td><div style="font-weight:800">{{c.code}}</div><div style="font-size:12px;color:#5c6e89">{{c.desc}}</div></td>
+<td><span class="chip {{c.risk}}">● {{c.risk}}</span><div style="margin-top:6px;font-weight:800">{{c.sub}}</div></td>
+<td><span style="{{c.sstyle}}">{{c.status}}</span></td><td><div style="white-space:nowrap">{{c.created}}</div><div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">Closed: {{c.closed}}</div></td>
+<td><button onClick="{{c.toggle}}" aria-expanded="{{c.open}}" aria-label="View remark for {{c.id}}" style="display:flex;align-items:center;gap:6px;border:1px solid #e5e8eb;background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;color:#0a192f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{c.btn}}</button></td>
+</tr>
+<template data-sc="if" value="{{c.open}}" hint-placeholder-val="{{ false }}"><tr><td colspan="6" style="background:#fff8f6;border-top:0"><div style="font-size:12px;font-weight:800;color:#dc6009;text-transform:uppercase;letter-spacing:.04em">{{c.rlabel}}</div><div style="font-size:14px;font-weight:600;margin-top:4px">{{c.remark}}</div></td></tr></template>
+</template>
+</tbody></table></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700"><span>Showing {{caseCount}} of {{caseTotal}} cases</span><div style="flex:1"></div>
+<button class="btn" style="min-height:32px;min-width:32px;padding:0;border-color:#e5e8eb;color:#5c6e89" aria-label="Previous page">‹</button><button class="btn btnp" style="min-height:32px;min-width:32px;padding:0">1</button><button class="btn" style="min-height:32px;min-width:32px;padding:0;border-color:#e5e8eb;color:#0a192f">2</button><button class="btn" style="min-height:32px;min-width:32px;padding:0;border-color:#e5e8eb;color:#0a192f">3</button><button class="btn" style="min-height:32px;min-width:32px;padding:0" aria-label="Next page">›</button></div>
+</div>
+</div>
+
+<div role="group" aria-label="Prototype controls" style="position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;box-shadow:0 8px 24px rgba(10,25,47,.18);display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px dashed #c9d0da;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;color:#5c6e89"><span>Prototype only:</span><div class="seg" role="group" aria-label="Arrived from"><template data-sc="for" list="{{hdr.routes}}" as="r" hint-placeholder-count="2"><button class="segb" style="{{r.style}}" onClick="{{r.pick}}">{{r.l}}</button></template></div><button class="segb" aria-pressed="{{hdr.longOn}}" onClick="{{hdr.toggleLong}}" style="{{hdr.longStyle}}">Long name</button></div>
+</main>
+</div>
+
+</template>
+<script src="runtime.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={period:'1Y',mode:'both',hoverM:null,query:'',open:{'HDFC Flexi Cap Fund':true},ivTab:'tx',caView:'map',navCollapsed:false,riskPop:false,soSel:{},soPinned:false,route:'case',longName:false,nameOpen:false,from:'',to:'',fopen:{'1234567890':true},lopen:{'1234567890#0':true},ttOpen:false,tsel:{fp:true,ap:true,fps:true,aps:true,nfofp:true,nfoap:true,nfofs:true,nfoas:true,si:true,nfosi:true,tin:true,tia:true,dr:true,bonus:true,r:true,pr:true,fr:true,so:true,pso:true,fso:true,fsob:true,to:true,dp:true},fsel:{},caseOpen:{},relSel:{},risk:{High:true,Medium:true,Low:true,'Not rated':true},sel:'rm',hover:null,depth:2,exp:{},zoom:1,pan:null,full:false,dragging:false,riskOpen:false,caseTab:'all',modal:false,choice:null,note:'',decision:null};}
+  componentDidMount(){if(typeof window!=='undefined'&&window.innerWidth<1280)this.setState({navCollapsed:true});else this.forceUpdate();
+    if(typeof IntersectionObserver!=='undefined'&&this.soEl){this.io=new IntersectionObserver(es=>{const e=es[0];const p=!e.isIntersecting&&e.boundingClientRect.top<0;if(p!==this.state.soPinned)this.setState({soPinned:p});},{rootMargin:'-80px 0px 0px 0px'});this.io.observe(this.soEl);}}
+  componentWillUnmount(){if(this.io)this.io.disconnect();}
+  seg(on){return on?'background:#fff;color:#dc6009;box-shadow:0 1px 3px rgba(10,25,47,.12)':'';}
+  renderVals(){
+    const s=this.state,set=o=>this.setState(o);
+    const NI={"Dashboard": "M13 8V4C13 3.71667 13.0958 3.47917 13.2875 3.2875C13.4792 3.09583 13.7167 3 14 3H20C20.2833 3 20.5208 3.09583 20.7125 3.2875C20.9042 3.47917 21 3.71667 21 4V8C21 8.28333 20.9042 8.52083 20.7125 8.7125C20.5208 8.90417 20.2833 9 20 9H14C13.7167 9 13.4792 8.90417 13.2875 8.7125C13.0958 8.52083 13 8.28333 13 8ZM3 12V4C3 3.71667 3.09583 3.47917 3.2875 3.2875C3.47917 3.09583 3.71667 3 4 3H10C10.2833 3 10.5208 3.09583 10.7125 3.2875C10.9042 3.47917 11 3.71667 11 4V12C11 12.2833 10.9042 12.5208 10.7125 12.7125C10.5208 12.9042 10.2833 13 10 13H4C3.71667 13 3.47917 12.9042 3.2875 12.7125C3.09583 12.5208 3 12.2833 3 12ZM13 20V12C13 11.7167 13.0958 11.4792 13.2875 11.2875C13.4792 11.0958 13.7167 11 14 11H20C20.2833 11 20.5208 11.0958 20.7125 11.2875C20.9042 11.4792 21 11.7167 21 12V20C21 20.2833 20.9042 20.5208 20.7125 20.7125C20.5208 20.9042 20.2833 21 20 21H14C13.7167 21 13.4792 20.9042 13.2875 20.7125C13.0958 20.5208 13 20.2833 13 20ZM3 20V16C3 15.7167 3.09583 15.4792 3.2875 15.2875C3.47917 15.0958 3.71667 15 4 15H10C10.2833 15 10.5208 15.0958 10.7125 15.2875C10.9042 15.4792 11 15.7167 11 16V20C11 20.2833 10.9042 20.5208 10.7125 20.7125C10.5208 20.9042 10.2833 21 10 21H4C3.71667 21 3.47917 20.9042 3.2875 20.7125C3.09583 20.5208 3 20.2833 3 20ZM5 11H9V5H5V11ZM15 19H19V13H15V19ZM15 7H19V5H15V7ZM5 19H9V17H5V19Z", "Transaction Alert": "M6 22C5.45 22 4.97917 21.8042 4.5875 21.4125C4.19583 21.0208 4 20.55 4 20V8.825C4 8.55833 4.05 8.30417 4.15 8.0625C4.25 7.82083 4.39167 7.60833 4.575 7.425L9.425 2.575C9.60833 2.39167 9.82083 2.25 10.0625 2.15C10.3042 2.05 10.5583 2 10.825 2H18C18.55 2 19.0208 2.19583 19.4125 2.5875C19.8042 2.97917 20 3.45 20 4V20C20 20.55 19.8042 21.0208 19.4125 21.4125C19.0208 21.8042 18.55 22 18 22H6ZM6 20H18V4H10.85L6 8.85V20ZM12 17C12.2833 17 12.5208 16.9042 12.7125 16.7125C12.9042 16.5208 13 16.2833 13 16C13 15.7167 12.9042 15.4792 12.7125 15.2875C12.5208 15.0958 12.2833 15 12 15C11.7167 15 11.4792 15.0958 11.2875 15.2875C11.0958 15.4792 11 15.7167 11 16C11 16.2833 11.0958 16.5208 11.2875 16.7125C11.4792 16.9042 11.7167 17 12 17ZM12.7125 12.7125C12.9042 12.5208 13 12.2833 13 12V9C13 8.71667 12.9042 8.47917 12.7125 8.2875C12.5208 8.09583 12.2833 8 12 8C11.7167 8 11.4792 8.09583 11.2875 8.2875C11.0958 8.47917 11 8.71667 11 9V12C11 12.2833 11.0958 12.5208 11.2875 12.7125C11.4792 12.9042 11.7167 13 12 13C12.2833 13 12.5208 12.9042 12.7125 12.7125Z", "Profile Screening": "M2 18V17.2C2 16.65 2.14167 16.1333 2.425 15.65C2.70833 15.1667 3.1 14.8 3.6 14.55C4.6 14.05 5.6375 13.6667 6.7125 13.4C7.7875 13.1333 8.89167 13 10.025 13C10.2917 13 10.5208 13.0958 10.7125 13.2875C10.9042 13.4792 11 13.7333 11 14.05C11 14.3167 10.9042 14.5417 10.7125 14.725C10.5208 14.9083 10.2917 15 10.025 15C8.84167 15 7.775 15.15 6.825 15.45C5.875 15.75 5.1 16.05 4.5 16.35C4.35 16.4333 4.22917 16.55 4.1375 16.7C4.04583 16.85 4 17.0167 4 17.2V18H10C10.2833 18 10.5208 18.0958 10.7125 18.2875C10.9042 18.4792 11 18.7167 11 19C11 19.2833 10.9042 19.5208 10.7125 19.7125C10.5208 19.9042 10.2833 20 10 20H4C3.45 20 2.97917 19.8042 2.5875 19.4125C2.19583 19.0208 2 18.55 2 18ZM16.6 20.975C16.4667 20.9417 16.3417 20.8833 16.225 20.8L13.225 19.05C12.9917 18.9167 12.8125 18.7375 12.6875 18.5125C12.5625 18.2875 12.5 18.0417 12.5 17.775V14.25C12.5 13.9833 12.5625 13.7375 12.6875 13.5125C12.8125 13.2875 12.9917 13.1083 13.225 12.975L16.225 11.225C16.3417 11.1417 16.4667 11.0833 16.6 11.05C16.7333 11.0167 16.8667 11 17 11C17.1333 11 17.2625 11.0208 17.3875 11.0625C17.5125 11.1042 17.6333 11.1583 17.75 11.225L20.75 12.975C20.9833 13.1083 21.1667 13.2875 21.3 13.5125C21.4333 13.7375 21.5 13.9833 21.5 14.25V17.775C21.5 18.0417 21.4333 18.2875 21.3 18.5125C21.1667 18.7375 20.9833 18.9167 20.75 19.05L17.75 20.8C17.6333 20.8667 17.5125 20.9208 17.3875 20.9625C17.2625 21.0042 17.1333 21.025 17 21.025C16.8667 21.025 16.7333 21.0083 16.6 20.975ZM7.175 10.825C6.39167 10.0417 6 9.1 6 8C6 6.9 6.39167 5.95833 7.175 5.175C7.95833 4.39167 8.9 4 10 4C11.1 4 12.0417 4.39167 12.825 5.175C13.6083 5.95833 14 6.9 14 8C14 9.1 13.6083 10.0417 12.825 10.825C12.0417 11.6083 11.1 12 10 12C8.9 12 7.95833 11.6083 7.175 10.825ZM11.4125 9.4125C11.8042 9.02083 12 8.55 12 8C12 7.45 11.8042 6.97917 11.4125 6.5875C11.0208 6.19583 10.55 6 10 6C9.45 6 8.97917 6.19583 8.5875 6.5875C8.19583 6.97917 8 7.45 8 8C8 8.55 8.19583 9.02083 8.5875 9.4125C8.97917 9.80417 9.45 10 10 10C10.55 10 11.0208 9.80417 11.4125 9.4125ZM14.65 13.85L17 15.225L19.35 13.85L17 12.5L14.65 13.85ZM17.75 19.05L20 17.75V15L17.75 16.325V19.05ZM14 17.75L16.25 19.075V16.35L14 15.025V17.75Z", "Watchlist": "M8.7125 16.7125C8.90417 16.5208 9 16.2833 9 16C9 15.7167 8.90417 15.4792 8.7125 15.2875C8.52083 15.0958 8.28333 15 8 15C7.71667 15 7.47917 15.0958 7.2875 15.2875C7.09583 15.4792 7 15.7167 7 16C7 16.2833 7.09583 16.5208 7.2875 16.7125C7.47917 16.9042 7.71667 17 8 17C8.28333 17 8.52083 16.9042 8.7125 16.7125ZM8.7125 12.7125C8.90417 12.5208 9 12.2833 9 12C9 11.7167 8.90417 11.4792 8.7125 11.2875C8.52083 11.0958 8.28333 11 8 11C7.71667 11 7.47917 11.0958 7.2875 11.2875C7.09583 11.4792 7 11.7167 7 12C7 12.2833 7.09583 12.5208 7.2875 12.7125C7.47917 12.9042 7.71667 13 8 13C8.28333 13 8.52083 12.9042 8.7125 12.7125ZM8.7125 8.7125C8.90417 8.52083 9 8.28333 9 8C9 7.71667 8.90417 7.47917 8.7125 7.2875C8.52083 7.09583 8.28333 7 8 7C7.71667 7 7.47917 7.09583 7.2875 7.2875C7.09583 7.47917 7 7.71667 7 8C7 8.28333 7.09583 8.52083 7.2875 8.7125C7.47917 8.90417 7.71667 9 8 9C8.28333 9 8.52083 8.90417 8.7125 8.7125ZM12 17H16C16.2833 17 16.5208 16.9042 16.7125 16.7125C16.9042 16.5208 17 16.2833 17 16C17 15.7167 16.9042 15.4792 16.7125 15.2875C16.5208 15.0958 16.2833 15 16 15H12C11.7167 15 11.4792 15.0958 11.2875 15.2875C11.0958 15.4792 11 15.7167 11 16C11 16.2833 11.0958 16.5208 11.2875 16.7125C11.4792 16.9042 11.7167 17 12 17ZM12 13H16C16.2833 13 16.5208 12.9042 16.7125 12.7125C16.9042 12.5208 17 12.2833 17 12C17 11.7167 16.9042 11.4792 16.7125 11.2875C16.5208 11.0958 16.2833 11 16 11H12C11.7167 11 11.4792 11.0958 11.2875 11.2875C11.0958 11.4792 11 11.7167 11 12C11 12.2833 11.0958 12.5208 11.2875 12.7125C11.4792 12.9042 11.7167 13 12 13ZM12 9H16C16.2833 9 16.5208 8.90417 16.7125 8.7125C16.9042 8.52083 17 8.28333 17 8C17 7.71667 16.9042 7.47917 16.7125 7.2875C16.5208 7.09583 16.2833 7 16 7H12C11.7167 7 11.4792 7.09583 11.2875 7.2875C11.0958 7.47917 11 7.71667 11 8C11 8.28333 11.0958 8.52083 11.2875 8.7125C11.4792 8.90417 11.7167 9 12 9ZM5 21C4.45 21 3.97917 20.8042 3.5875 20.4125C3.19583 20.0208 3 19.55 3 19V5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H19C19.55 3 20.0208 3.19583 20.4125 3.5875C20.8042 3.97917 21 4.45 21 5V19C21 19.55 20.8042 20.0208 20.4125 20.4125C20.0208 20.8042 19.55 21 19 21H5ZM5 19H19V5H5V19Z", "Master Configuration": "M10.8255 22C10.3755 22 9.98797 21.85 9.66297 21.55C9.33797 21.25 9.14214 20.8833 9.07547 20.45L8.85047 18.8C8.6338 18.7167 8.42964 18.6167 8.23797 18.5C8.0463 18.3833 7.8588 18.2583 7.67547 18.125L6.12547 18.775C5.7088 18.9583 5.29214 18.975 4.87547 18.825C4.4588 18.675 4.1338 18.4083 3.90047 18.025L2.72547 15.975C2.49214 15.5917 2.42547 15.1833 2.52547 14.75C2.62547 14.3167 2.85047 13.9583 3.20047 13.675L4.52547 12.675C4.5088 12.5583 4.50047 12.4458 4.50047 12.3375V11.6625C4.50047 11.5542 4.5088 11.4417 4.52547 11.325L3.20047 10.325C2.85047 10.0417 2.62547 9.68333 2.52547 9.25C2.42547 8.81667 2.49214 8.40833 2.72547 8.025L3.90047 5.975C4.1338 5.59167 4.4588 5.325 4.87547 5.175C5.29214 5.025 5.7088 5.04167 6.12547 5.225L7.67547 5.875C7.8588 5.74167 8.05047 5.61667 8.25047 5.5C8.45047 5.38333 8.65047 5.28333 8.85047 5.2L9.07547 3.55C9.14214 3.11667 9.33797 2.75 9.66297 2.45C9.98797 2.15 10.3755 2 10.8255 2H13.1755C13.6255 2 14.013 2.15 14.338 2.45C14.663 2.75 14.8588 3.11667 14.9255 3.55L15.1505 5.2C15.3671 5.28333 15.5713 5.38333 15.763 5.5C15.9546 5.61667 16.1421 5.74167 16.3255 5.875L17.8755 5.225C18.2921 5.04167 18.7088 5.025 19.1255 5.175C19.5421 5.325 19.8671 5.59167 20.1005 5.975L21.2755 8.025C21.5088 8.40833 21.5755 8.81667 21.4755 9.25C21.3755 9.68333 21.1505 10.0417 20.8005 10.325L19.4755 11.325C19.4921 11.4417 19.5005 11.5542 19.5005 11.6625V12.3375C19.5005 12.4458 19.4838 12.5583 19.4505 12.675L20.7755 13.675C21.1255 13.9583 21.3505 14.3167 21.4505 14.75C21.5505 15.1833 21.4838 15.5917 21.2505 15.975L20.0505 18.025C19.8171 18.4083 19.4921 18.675 19.0755 18.825C18.6588 18.975 18.2421 18.9583 17.8255 18.775L16.3255 18.125C16.1421 18.2583 15.9505 18.3833 15.7505 18.5C15.5505 18.6167 15.3505 18.7167 15.1505 18.8L14.9255 20.45C14.8588 20.8833 14.663 21.25 14.338 21.55C14.013 21.85 13.6255 22 13.1755 22H10.8255ZM11.0005 20H12.9755L13.3255 17.35C13.8421 17.2167 14.3213 17.0208 14.763 16.7625C15.2046 16.5042 15.6088 16.1917 15.9755 15.825L18.4505 16.85L19.4255 15.15L17.2755 13.525C17.3588 13.2917 17.4171 13.0458 17.4505 12.7875C17.4838 12.5292 17.5005 12.2667 17.5005 12C17.5005 11.7333 17.4838 11.4708 17.4505 11.2125C17.4171 10.9542 17.3588 10.7083 17.2755 10.475L19.4255 8.85L18.4505 7.15L15.9755 8.2C15.6088 7.81667 15.2046 7.49583 14.763 7.2375C14.3213 6.97917 13.8421 6.78333 13.3255 6.65L13.0005 4H11.0255L10.6755 6.65C10.1588 6.78333 9.67964 6.97917 9.23797 7.2375C8.7963 7.49583 8.39214 7.80833 8.02547 8.175L5.55047 7.15L4.57547 8.85L6.72547 10.45C6.64214 10.7 6.5838 10.95 6.55047 11.2C6.51714 11.45 6.50047 11.7167 6.50047 12C6.50047 12.2667 6.51714 12.525 6.55047 12.775C6.5838 13.025 6.64214 13.275 6.72547 13.525L4.57547 15.15L5.55047 16.85L8.02547 15.8C8.39214 16.1833 8.7963 16.5042 9.23797 16.7625C9.67964 17.0208 10.1588 17.2167 10.6755 17.35L11.0005 20ZM12.0505 15.5C13.0171 15.5 13.8421 15.1583 14.5255 14.475C15.2088 13.7917 15.5505 12.9667 15.5505 12C15.5505 11.0333 15.2088 10.2083 14.5255 9.525C13.8421 8.84167 13.0171 8.5 12.0505 8.5C11.0671 8.5 10.238 8.84167 9.56297 9.525C8.88797 10.2083 8.55047 11.0333 8.55047 12C8.55047 12.9667 8.88797 13.7917 9.56297 14.475C10.238 15.1583 11.0671 15.5 12.0505 15.5Z", "Batch Management": "M9 20H5C4.45 20 3.97917 19.8042 3.5875 19.4125C3.19583 19.0208 3 18.55 3 18V4C3 3.45 3.19583 2.97917 3.5875 2.5875C3.97917 2.19583 4.45 2 5 2H19C19.55 2 20.0208 2.19583 20.4125 2.5875C20.8042 2.97917 21 3.45 21 4V18C21 18.55 20.8042 19.0208 20.4125 19.4125C20.0208 19.8042 19.55 20 19 20H15L12.7 22.3C12.6 22.4 12.4917 22.4708 12.375 22.5125C12.2583 22.5542 12.1333 22.575 12 22.575C11.8667 22.575 11.7417 22.5542 11.625 22.5125C11.5083 22.4708 11.4 22.4 11.3 22.3L9 20ZM5 16.85C5.9 15.9667 6.94583 15.2708 8.1375 14.7625C9.32917 14.2542 10.6167 14 12 14C13.3833 14 14.6708 14.2542 15.8625 14.7625C17.0542 15.2708 18.1 15.9667 19 16.85V4H5V16.85ZM14.475 10.975C15.1583 10.2917 15.5 9.46667 15.5 8.5C15.5 7.53333 15.1583 6.70833 14.475 6.025C13.7917 5.34167 12.9667 5 12 5C11.0333 5 10.2083 5.34167 9.525 6.025C8.84167 6.70833 8.5 7.53333 8.5 8.5C8.5 9.46667 8.84167 10.2917 9.525 10.975C10.2083 11.6583 11.0333 12 12 12C12.9667 12 13.7917 11.6583 14.475 10.975ZM7 18H17V17.75C16.3 17.1667 15.525 16.7292 14.675 16.4375C13.825 16.1458 12.9333 16 12 16C11.0667 16 10.175 16.1458 9.325 16.4375C8.475 16.7292 7.7 17.1667 7 17.75V18ZM10.9375 9.5625C10.6458 9.27083 10.5 8.91667 10.5 8.5C10.5 8.08333 10.6458 7.72917 10.9375 7.4375C11.2292 7.14583 11.5833 7 12 7C12.4167 7 12.7708 7.14583 13.0625 7.4375C13.3542 7.72917 13.5 8.08333 13.5 8.5C13.5 8.91667 13.3542 9.27083 13.0625 9.5625C12.7708 9.85417 12.4167 10 12 10C11.5833 10 11.2292 9.85417 10.9375 9.5625Z", "Reports": "M9 12C8.71667 12 8.47917 11.9042 8.2875 11.7125C8.09583 11.5208 8 11.2833 8 11C8 10.7167 8.09583 10.4792 8.2875 10.2875C8.47917 10.0958 8.71667 10 9 10H15C15.2833 10 15.5208 10.0958 15.7125 10.2875C15.9042 10.4792 16 10.7167 16 11C16 11.2833 15.9042 11.5208 15.7125 11.7125C15.5208 11.9042 15.2833 12 15 12H9ZM9 8C8.71667 8 8.47917 7.90417 8.2875 7.7125C8.09583 7.52083 8 7.28333 8 7C8 6.71667 8.09583 6.47917 8.2875 6.2875C8.47917 6.09583 8.71667 6 9 6H15C15.2833 6 15.5208 6.09583 15.7125 6.2875C15.9042 6.47917 16 6.71667 16 7C16 7.28333 15.9042 7.52083 15.7125 7.7125C15.5208 7.90417 15.2833 8 15 8H9ZM6 14H13.5C13.9833 14 14.4333 14.1042 14.85 14.3125C15.2667 14.5208 15.6167 14.8167 15.9 15.2L18 17.95V4H6V14ZM6 20H17.05L14.325 16.425C14.225 16.2917 14.1042 16.1875 13.9625 16.1125C13.8208 16.0375 13.6667 16 13.5 16H6V20ZM18 22H6C5.45 22 4.97917 21.8042 4.5875 21.4125C4.19583 21.0208 4 20.55 4 20V4C4 3.45 4.19583 2.97917 4.5875 2.5875C4.97917 2.19583 5.45 2 6 2H18C18.55 2 19.0208 2.19583 19.4125 2.5875C19.8042 2.97917 20 3.45 20 4V20C20 20.55 19.8042 21.0208 19.4125 21.4125C19.0208 21.8042 18.55 22 18 22Z", "User Management": "M14.5005 23C14.0838 23 13.7296 22.8542 13.438 22.5625C13.1463 22.2708 13.0005 21.9167 13.0005 21.5V14.5C13.0005 14.0833 13.1463 13.7292 13.438 13.4375C13.7296 13.1458 14.0838 13 14.5005 13H21.5005C21.9171 13 22.2713 13.1458 22.563 13.4375C22.8546 13.7292 23.0005 14.0833 23.0005 14.5V21.5C23.0005 21.9167 22.8546 22.2708 22.563 22.5625C22.2713 22.8542 21.9171 23 21.5005 23H14.5005ZM11.0005 17.425V22H10.5755C10.1255 22 9.77964 21.85 9.53797 21.55C9.2963 21.25 9.14214 20.8833 9.07547 20.45L8.85047 18.8C8.6338 18.7167 8.42964 18.6167 8.23797 18.5C8.0463 18.3833 7.8588 18.2583 7.67547 18.125L6.12547 18.775C5.7088 18.9583 5.29214 18.975 4.87547 18.825C4.4588 18.675 4.1338 18.4083 3.90047 18.025L2.72547 15.975C2.49214 15.5917 2.42547 15.1833 2.52547 14.75C2.62547 14.3167 2.85047 13.9583 3.20047 13.675L4.52547 12.675C4.5088 12.5583 4.50047 12.4458 4.50047 12.3375V11.6625C4.50047 11.5542 4.5088 11.4417 4.52547 11.325L3.20047 10.325C2.85047 10.0417 2.62547 9.68333 2.52547 9.25C2.42547 8.81667 2.49214 8.40833 2.72547 8.025L3.90047 5.975C4.1338 5.59167 4.4588 5.325 4.87547 5.175C5.29214 5.025 5.7088 5.04167 6.12547 5.225L7.67547 5.875C7.8588 5.74167 8.05047 5.61667 8.25047 5.5C8.45047 5.38333 8.65047 5.28333 8.85047 5.2L9.07547 3.55C9.14214 3.11667 9.33797 2.75 9.66297 2.45C9.98797 2.15 10.3755 2 10.8255 2H13.1755C13.6255 2 14.013 2.15 14.338 2.45C14.663 2.75 14.8588 3.11667 14.9255 3.55L15.1505 5.2C15.3671 5.28333 15.5713 5.38333 15.763 5.5C15.9546 5.61667 16.1421 5.74167 16.3255 5.875L17.8755 5.225C18.2921 5.04167 18.7088 5.025 19.1255 5.175C19.5421 5.325 19.8671 5.59167 20.1005 5.975L21.2755 8.025C21.5088 8.40833 21.5755 8.82083 21.4755 9.2625C21.3755 9.70417 21.1505 10.0583 20.8005 10.325L20.2005 10.775C19.9671 10.9417 19.7213 11.0083 19.463 10.975C19.2046 10.9417 18.9838 10.8167 18.8005 10.6C18.6171 10.3833 18.5421 10.1417 18.5755 9.875C18.6088 9.60833 18.7338 9.38333 18.9505 9.2L19.4255 8.85L18.4505 7.15L15.9755 8.2C15.6088 7.81667 15.2046 7.49583 14.763 7.2375C14.3213 6.97917 13.8421 6.78333 13.3255 6.65L13.0005 4H11.0255L10.6755 6.65C10.1588 6.78333 9.67964 6.97917 9.23797 7.2375C8.7963 7.49583 8.39214 7.80833 8.02547 8.175L5.55047 7.15L4.57547 8.85L6.72547 10.45C6.64214 10.7 6.5838 10.95 6.55047 11.2C6.51714 11.45 6.50047 11.7167 6.50047 12C6.50047 12.2667 6.51714 12.525 6.55047 12.775C6.5838 13.025 6.64214 13.275 6.72547 13.525L4.57547 15.15L5.55047 16.85L8.02547 15.8C8.42547 16.2167 8.87964 16.5625 9.38797 16.8375C9.8963 17.1125 10.4338 17.3083 11.0005 17.425ZM12.0505 8.5C11.0838 8.5 10.2588 8.8375 9.57547 9.5125C8.89214 10.1875 8.55047 11.0167 8.55047 12C8.55047 12.35 8.60047 12.6917 8.70047 13.025C8.80047 13.3583 8.95047 13.675 9.15047 13.975C9.3338 14.225 9.5713 14.3833 9.86297 14.45C10.1546 14.5167 10.4171 14.4583 10.6505 14.275C10.8838 14.1083 11.0213 13.8875 11.063 13.6125C11.1046 13.3375 11.0338 13.1 10.8505 12.9C10.7505 12.7667 10.6755 12.6292 10.6255 12.4875C10.5755 12.3458 10.5505 12.1833 10.5505 12C10.5505 11.5833 10.6963 11.2292 10.988 10.9375C11.2796 10.6458 11.6338 10.5 12.0505 10.5C12.2171 10.5 12.3796 10.5292 12.538 10.5875C12.6963 10.6458 12.8421 10.725 12.9755 10.825C13.1755 10.975 13.4005 11.0292 13.6505 10.9875C13.9005 10.9458 14.1088 10.8083 14.2755 10.575C14.4421 10.3417 14.4963 10.0833 14.438 9.8C14.3796 9.51667 14.2338 9.28333 14.0005 9.1C13.7671 8.9 13.4838 8.75 13.1505 8.65C12.8171 8.55 12.4505 8.5 12.0505 8.5ZM18.0005 19C17.5838 19 17.1755 19.0542 16.7755 19.1625C16.3755 19.2708 16.0005 19.4417 15.6505 19.675C15.4338 19.8083 15.2713 19.95 15.163 20.1C15.0546 20.25 15.0005 20.4083 15.0005 20.575C15.0005 20.6917 15.0421 20.7917 15.1255 20.875C15.2088 20.9583 15.3088 21 15.4255 21H20.6755C20.7588 21 20.8338 20.9583 20.9005 20.875C20.9671 20.7917 21.0005 20.6917 21.0005 20.575C21.0005 20.4083 20.9463 20.25 20.838 20.1C20.7296 19.95 20.5671 19.8083 20.3505 19.675C20.0005 19.4417 19.6255 19.2708 19.2255 19.1625C18.8255 19.0542 18.4171 19 18.0005 19ZM19.063 17.5625C19.3546 17.2708 19.5005 16.9167 19.5005 16.5C19.5005 16.0833 19.3546 15.7292 19.063 15.4375C18.7713 15.1458 18.4171 15 18.0005 15C17.5838 15 17.2296 15.1458 16.938 15.4375C16.6463 15.7292 16.5005 16.0833 16.5005 16.5C16.5005 16.9167 16.6463 17.2708 16.938 17.5625C17.2296 17.8542 17.5838 18 18.0005 18C18.4171 18 18.7713 17.8542 19.063 17.5625Z"};
+    const open=!s.navCollapsed;
+    const nav=Object.keys(NI).map(l=>{const act=l==='Transaction Alert';return {label:l,d:NI[l],cur:act?'page':'false',style:'display:flex;align-items:center;gap:12px;min-height:48px;padding:0 '+(open?'14px':'0')+';justify-content:'+(open?'flex-start':'center')+';border:0;border-radius:10px;font-size:14px;text-align:left;'+(act?'font-weight:700;color:#fff;background:linear-gradient(90deg,#be2a2a,#ef7f1a);box-shadow:0 4px 12px rgba(224,102,31,.25)':'font-weight:500;color:#0a192f;background:none')};});
+    const navStyle='position:relative;flex:0 0 '+(open?'260px':'84px')+';width:'+(open?'260px':'84px')+';background:#fff;padding:20px '+(open?'16px':'14px')+';display:flex;flex-direction:column;gap:8px;border-right:1px solid #eef0f2;transition:flex-basis .2s,width .2s;z-index:7';
+    const logoWrap='display:flex;align-items:center;justify-content:center;min-height:'+(open?'120px':'56px')+';margin-bottom:16px';
+    const kpis=[['₹1.12 Cr','Total Investment','From inception · MF, SIF, AIF','#1a1414'],['₹89.4 L','Current Portfolio','Current holding value','#dc6009'],['₹27.6 L','Total Redemptions','From total investment','#dc6009'],['+ ₹5.3 L','Absolute Return','+4.7% since inception','#1e7a4c']].map(k=>({v:k[0],l:k[1],h:k[2],vstyle:'font-size:30px;font-weight:900;color:'+k[3]}));
+    // investment by sub-operation
+    const SOI={"MF": "M15 4H9V11H15V4ZM20 4H17V11H20V4ZM14.375 13H8V19H13.55C13.9 19 14.2375 18.9417 14.5625 18.825C14.8875 18.7083 15.1833 18.5333 15.45 18.3L19.6 14.875C19.4667 14.7417 19.3167 14.6417 19.15 14.575C18.9833 14.5083 18.8083 14.4583 18.625 14.425C18.3417 14.375 18.0667 14.3833 17.8 14.45C17.5333 14.5167 17.2833 14.6417 17.05 14.825L14.9 16.55C14.7167 16.6833 14.5208 16.7917 14.3125 16.875C14.1042 16.9583 13.8833 17 13.65 17H11C10.7167 17 10.4792 16.9042 10.2875 16.7125C10.0958 16.5208 10 16.2833 10 16C10 15.7167 10.0958 15.4792 10.2875 15.2875C10.4792 15.0958 10.7167 15 11 15H13.65L14.75 14.1C14.8333 14.05 14.8958 13.9833 14.9375 13.9C14.9792 13.8167 15 13.725 15 13.625C15 13.4583 14.9375 13.3125 14.8125 13.1875C14.6875 13.0625 14.5417 13 14.375 13ZM6 13H4V20H6V13ZM7 13V4C7 3.45 7.19583 2.97917 7.5875 2.5875C7.97917 2.19583 8.45 2 9 2H20C20.55 2 21.0208 2.19583 21.4125 2.5875C21.8042 2.97917 22 3.45 22 4V11C22 11.55 21.8042 12.0208 21.4125 12.4125C21.0208 12.8042 20.55 13 20 13H7ZM6 22H4C3.45 22 2.97917 21.8042 2.5875 21.4125C2.19583 21.0208 2 20.55 2 20V13C2 12.45 2.19583 11.9792 2.5875 11.5875C2.97917 11.1958 3.45 11 4 11H14.375C15.7917 11 17.1583 11.2417 18.475 11.725C19.7917 12.2083 20.85 13.025 21.65 14.175C21.8333 14.4583 21.9 14.7708 21.85 15.1125C21.8 15.4542 21.6417 15.7417 21.375 15.975L16.75 19.85C16.3 20.2333 15.8 20.5208 15.25 20.7125C14.7 20.9042 14.1333 21 13.55 21H7.725C7.54167 21.3 7.3 21.5417 7 21.725C6.7 21.9083 6.36667 22 6 22Z", "SIF": "M11.175 19.6875C10.9083 19.5625 10.675 19.3833 10.475 19.15L2.825 10C2.675 9.81667 2.5625 9.61667 2.4875 9.4C2.4125 9.18333 2.375 8.95833 2.375 8.725C2.375 8.575 2.3875 8.42083 2.4125 8.2625C2.4375 8.10417 2.49167 7.95833 2.575 7.825L4.45 4.1C4.63333 3.76667 4.87917 3.5 5.1875 3.3C5.49583 3.1 5.84167 3 6.225 3H17.775C18.1583 3 18.5042 3.1 18.8125 3.3C19.1208 3.5 19.3667 3.76667 19.55 4.1L21.425 7.825C21.5083 7.95833 21.5625 8.10417 21.5875 8.2625C21.6125 8.42083 21.625 8.575 21.625 8.725C21.625 8.95833 21.5875 9.18333 21.5125 9.4C21.4375 9.61667 21.325 9.81667 21.175 10L13.525 19.15C13.325 19.3833 13.0917 19.5625 12.825 19.6875C12.5583 19.8125 12.2833 19.875 12 19.875C11.7167 19.875 11.4417 19.8125 11.175 19.6875ZM9.625 8H14.375L12.875 5H11.125L9.625 8ZM11 16.675V10H5.45L11 16.675ZM13 16.675L18.55 10H13V16.675ZM16.6 8H19.25L17.75 5H15.1L16.6 8ZM4.75 8H7.4L8.9 5H6.25L4.75 8Z", "AIF": "M15 19V18H13C12.45 18 11.9792 17.8042 11.5875 17.4125C11.1958 17.0208 11 16.55 11 16V8H9V9C9 9.55 8.80417 10.0208 8.4125 10.4125C8.02083 10.8042 7.55 11 7 11H4C3.45 11 2.97917 10.8042 2.5875 10.4125C2.19583 10.0208 2 9.55 2 9V5C2 4.45 2.19583 3.97917 2.5875 3.5875C2.97917 3.19583 3.45 3 4 3H7C7.55 3 8.02083 3.19583 8.4125 3.5875C8.80417 3.97917 9 4.45 9 5V6H15V5C15 4.45 15.1958 3.97917 15.5875 3.5875C15.9792 3.19583 16.45 3 17 3H20C20.55 3 21.0208 3.19583 21.4125 3.5875C21.8042 3.97917 22 4.45 22 5V9C22 9.55 21.8042 10.0208 21.4125 10.4125C21.0208 10.8042 20.55 11 20 11H17C16.45 11 15.9792 10.8042 15.5875 10.4125C15.1958 10.0208 15 9.55 15 9V8H13V16H15V15C15 14.45 15.1958 13.9792 15.5875 13.5875C15.9792 13.1958 16.45 13 17 13H20C20.55 13 21.0208 13.1958 21.4125 13.5875C21.8042 13.9792 22 14.45 22 15V19C22 19.55 21.8042 20.0208 21.4125 20.4125C21.0208 20.8042 20.55 21 20 21H17C16.45 21 15.9792 20.8042 15.5875 20.4125C15.1958 20.0208 15 19.55 15 19ZM17 9H20V5H17V9ZM17 19H20V15H17V19ZM4 9H7V5H4V9Z", "PMS": "M4 17V19H20V17H4ZM7 6V4C7 3.45 7.19583 2.97917 7.5875 2.5875C7.97917 2.19583 8.45 2 9 2H15C15.55 2 16.0208 2.19583 16.4125 2.5875C16.8042 2.97917 17 3.45 17 4V6H20C20.55 6 21.0208 6.19583 21.4125 6.5875C21.8042 6.97917 22 7.45 22 8V19C22 19.55 21.8042 20.0208 21.4125 20.4125C21.0208 20.8042 20.55 21 20 21H4C3.45 21 2.97917 20.8042 2.5875 20.4125C2.19583 20.0208 2 19.55 2 19V8C2 7.45 2.19583 6.97917 2.5875 6.5875C2.97917 6.19583 3.45 6 4 6H7ZM4 14H20V8H17V9C17 9.28333 16.9042 9.52083 16.7125 9.7125C16.5208 9.90417 16.2833 10 16 10C15.7167 10 15.4792 9.90417 15.2875 9.7125C15.0958 9.52083 15 9.28333 15 9V8H9V9C9 9.28333 8.90417 9.52083 8.7125 9.7125C8.52083 9.90417 8.28333 10 8 10C7.71667 10 7.47917 9.90417 7.2875 9.7125C7.09583 9.52083 7 9.28333 7 9V8H4V14ZM9 6H15V4H9V6Z"};
+    const SO=[['MF','Mutual Fund',74.2,61.4,'4 folios · 6 schemes','#073b78','#f5f6fa',20.5],['SIF','Specialised Investment Fund',12.5,10.8,'1 folio · 1 scheme','#97291e','#fff2f2',2.1],['AIF','Alternative Investment Fund',25.0,17.2,'1 folio · 2 schemes','#ae7c00','#fff9e6',5.0],['PMS','Portfolio Management Services',0,0,'No folio','#1e7a4c','#f0fdf4',0]];
+    const soKeys=SO.map(o=>o[0]).filter(k=>s.soSel[k]),soAll=soKeys.length===0,soOk=k=>soAll||soKeys.includes(k);
+    const joinL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+    const soInvSel=SO.filter(o=>soOk(o[0])).reduce((a,o)=>a+o[2],0),soRedSel=SO.filter(o=>soOk(o[0])).reduce((a,o)=>a+o[7],0);
+    const soInvT=SO.reduce((a,o)=>a+o[2],0),soRedT=SO.reduce((a,o)=>a+o[7],0),fI=soInvSel/soInvT,fR=soRedSel/soRedT;
+    const soT=SO.reduce((a,o)=>a+o[2],0),fmtL=v=>v>=100?'₹'+(v/100).toFixed(2)+' Cr':'₹'+v.toFixed(1)+' L';
+    const subops=SO.map(o=>{const p=o[2]/soT*100;return {code:o[0],name:o[1],d:SOI[o[0]],inv:fmtL(o[2]),cur:fmtL(o[3]),meta:o[4],pct:p.toFixed(0)+'% of total',seg:'width:'+p.toFixed(2)+'%;background:'+o[5],ibox:'width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:'+o[5]+';background:'+o[6],share:'font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:'+o[6]+';color:'+o[5]};});
+    const so={any:!soAll,label:joinL(soKeys),pinned:s.soPinned,unpinned:!s.soPinned,ref:el=>{this.soEl=el;},clear:()=>set({soSel:{}}),
+      hint:soAll?'Select one or more to filter the page':'Filtering the page by '+joinL(soKeys),
+      barText:soAll?'All sub-operations shown':'Showing '+joinL(soKeys)+' data only',
+      tiles:SO.map(o=>{const on=!!s.soSel[o[0]],p=o[2]/soT*100,r=o[3]+o[7]-o[2];const tog=o[2]===0?()=>{}:()=>set({soSel:Object.assign({},s.soSel,{[o[0]]:!on})});
+        const zero=o[2]===0;
+        return {zero,has:!zero,zeroMsg:'Rajesh K. Malhotra is yet to invest in '+o[0]+'.',code:o[0],name:o[1],d:SOI[o[0]],inv:zero?'₹0':fmtL(o[2]),cur:fmtL(o[3]),red:fmtL(o[7]),ret:(r>=0?'+ ':'− ')+fmtL(Math.abs(r)),retS:'color:'+(r>=0?'#1e7a4c':'#b3261e'),meta:o[4],pct:p.toFixed(0)+'% of total',on,toggle:tog,
+          aria:o[2]===0?o[0]+' '+o[1]+': no investment yet':o[0]+' '+o[1]+(on?', selected':'')+'. Filter the page by '+o[0],
+          tile:o[2]===0?'text-align:left;font:inherit;color:inherit;cursor:default;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:stretch;border:1px dashed #c9d0da;background:#fafbfc':'text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:stretch;transition:border-color .15s,background .15s,opacity .15s,filter .15s;'+(on?'border:2px solid #e77817;background:#fff8f6;padding:15px':'border:1px solid #eef0f2;background:#fff'+(!soAll?';opacity:.5;filter:grayscale(.85)':'')),
+          check:o[2]===0?'display:none':'width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;'+(on?'background:#e77817;color:#fff':'border:1.5px solid #c9d0da;color:transparent'),
+          ibox:'width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:'+o[5]+';background:'+o[6],
+          share:zero?'display:none':'font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:'+o[6]+';color:'+o[5],
+          pill:'display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;'+(on?'border:1px solid #e77817;background:#fff8f6;color:#dc6009':'border:1px solid #e5e8eb;background:#fff;color:#0a192f'),
+          dotS:'width:8px;height:8px;border-radius:50%;background:'+o[5],
+          tileC:'display:flex;align-items:center;gap:12px;text-align:left;font:inherit;cursor:pointer;min-height:68px;border-radius:14px;transition:border-color .15s,background .15s;'+(on?'border:2px solid #e77817;background:#fff8f6;padding:9px 13px':'border:1px solid #e5e8eb;background:#fff;padding:10px 14px'),
+          chipC:o[2]===0?'display:inline-flex;flex:none;align-items:center;gap:6px;min-height:32px;padding:0 11px;white-space:nowrap;border-radius:999px;font-size:13px;font-weight:800;cursor:default;border:1px dashed #c9d0da;background:#fff;color:#9aa7ba':'display:inline-flex;flex:none;align-items:center;gap:6px;min-height:32px;padding:0 11px;white-space:nowrap;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;'+(on?'border:1px solid #e77817;background:#fff8f6;color:#dc6009':(soAll?'border:1px solid #e5e8eb;background:#fff;color:#0a192f':'border:1px solid #eef0f2;background:#f5f5f5;color:#9aa7ba')),
+          dotC:'width:8px;height:8px;border-radius:50%;background:'+(on||soAll?o[5]:'#c9d0da'),tickC:on?'font-size:11px;font-weight:900':'display:none',
+          checkC:on?'width:18px;height:18px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:#e77817;color:#fff':'display:none'};})};
+    // header (route + long-name demo)
+    const LONG='Al-Mansoori Global Trading and Investment Holdings Private Limited – Mumbai Representative Office';
+    const fromCase=s.route==='case',fullName=s.longName?LONG:'Rajesh Kumar Malhotra Moolchandani Hiranandani Jawahiri',canExpand=fullName.length>80;
+    const ents=(s.longName?['AMC','GIFT City','Dubai']:['AMC','GIFT City']).map(l=>({l,style:'display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid #c7d2e6;background:#f2f5fb;color:#073b78;white-space:nowrap',styleS:'display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #c7d2e6;background:#f2f5fb;color:#073b78;white-space:nowrap'}));
+    const hdr={crumb:fromCase?'Transaction Alert / Case Processing / ':'Home / ',back:'Back',backTitle:fromCase?'Back to Case Processing (CSE-2024-9201)':'Back to Home',fromCase,goCase:()=>{},goBack:()=>{},
+      full:fullName,name:fullName,short:fullName.length>20?fullName.slice(0,17)+'…':fullName,clamp:canExpand&&!s.nameOpen?2:'unset',canExpand,nameOpen:s.nameOpen,nameBtn:s.nameOpen?'Show less of the name':'Show full name',
+      nameChev:'transition:transform .2s;transform:rotate('+(s.nameOpen?180:0)+'deg)',toggleName:()=>set({nameOpen:!s.nameOpen}),
+      type:s.longName?'Non-individual':'Individual',pan:s.longName?'AAKCA4471M':'ABCPQ7823R',cid:s.longName?'IPRU-00917740':'IPRU-00482913',ents,
+      routes:[['case','From case'],['search','From search']].map(([k,l])=>({l,style:this.seg(s.route===k)+';font-size:12px;padding:4px 10px',pick:()=>set({route:k})})),
+      longOn:s.longName,toggleLong:()=>set({longName:!s.longName,nameOpen:false}),longStyle:'border:1px solid '+(s.longName?'#e77817':'#e5e8eb')+';border-radius:8px;font-size:12px;padding:4px 10px;background:'+(s.longName?'#fff8f6':'#fff')+';color:'+(s.longName?'#dc6009':'#5c6e89')};
+    // ===== investment & transaction overview
+    const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],INV=[12.8,7.4,15.2,8.6,0,0,7.6,10.4,13.6,8.4,5.6,12.4],RED=[2.1,1.8,2.4,1.6,0,0,2.0,3.1,9.6,2.9,3.8,2.8];
+    // transaction type codes from the client's master list; TOCOB / TICOB are non-financial (change of broker) and not plotted
+    const TT={inv:[['fp','FP','Fresh purchase'],['ap','AP','Additional purchase'],['fps','FPS','Fresh purchase systematic'],['aps','APS','Additional purchase systematic'],['nfofp','NFOFP','NFO fresh purchase'],['nfoap','NFOAP','NFO additional purchase'],['nfofs','NFOFS','NFO fresh purchase systematic'],['nfoas','NFOAS','NFO additional purchase systematic'],['si','SI','Switch in'],['nfosi','NFOSI','NFO switch in'],['tin','TIN','Transfer in – new investor'],['tia','TIA','Transfer in – existing investor'],['dr','DR','Dividend reinvestment'],['bonus','BONUS','Bonus']],
+      red:[['r','R','Redemption'],['pr','PR','Partial redemption'],['fr','FR','Full redemption'],['so','SO','Switch out'],['pso','PSO','Partial switch out'],['fso','FSO','Full switch out'],['fsob','FSO','Full switch out – broker'],['to','TO','Transfer out'],['dp','DP','Dividend payout']]};
+    const BWI=[.14,.10,.08,.22,.04,.02,.02,.02,.10,.02,.03,.03,.06,.02],BWR=[.15,.30,.08,.18,.08,.05,.02,.04,.10];
+    const mk=(base,i)=>{const w=base.map((b,j)=>b*(1+(((i+j)%3)-1)*0.3));const t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t);};
+    const WI=M.map((_,i)=>mk(BWI,i)),WR=M.map((_,i)=>mk(BWR,i));
+    const tsel=s.tsel;const selI=TT.inv.map(([k])=>!!tsel[k]),selR=TT.red.map(([k])=>!!tsel[k]);
+    const invOf=i=>WI[i].reduce((a,w,j)=>a+(selI[j]?w*INV[i]*fI:0),0),redOf=i=>WR[i].reduce((a,w,j)=>a+(selR[j]?w*RED[i]*fR:0),0);
+    const n={'1M':1,'3M':3,'6M':6,'1Y':12}[s.period],start=12-n,showI=s.mode!=='red',showR=s.mode!=='inv';
+    const bar=(v,c,on)=>'width:14px;border-radius:4px 4px 0 0;background:'+c+';height:'+(on?Math.max(v/16*180,v?3:0):0)+'px;transition:height .3s';
+    const months=M.slice(start).map((m,j)=>{const i=start+j,vi=invOf(i),vr=redOf(i);return {m,inv:bar(vi,'#073b78',showI),red:bar(vr,'#ef7f1a',showR),tip:s.hoverM===i,tipText:m+': Inv ₹'+vi.toFixed(1)+' L · Red ₹'+vr.toFixed(1)+' L',bg:s.hoverM===i?'background:#fff8f6':'',enter:()=>set({hoverM:i}),leave:()=>set({hoverM:null})};});
+    const L=v=>v>=100?'₹'+(v/100).toFixed(2)+' Cr':'₹'+v.toFixed(1)+' L';
+    let ti=0,trd=0;for(let i=start;i<12;i++){ti+=invOf(i);trd+=redOf(i);}
+    const periods=['1M','3M','6M','1Y'].map(p=>({l:p,style:this.seg(s.period===p),pick:()=>set({period:p})}));
+    const modes=[['both','Investment vs Redemption'],['inv','Investment'],['red','Redemption']].map(([k,l])=>({l,style:this.seg(s.mode===k),pick:()=>set({mode:k})}));
+    const nOn=selI.filter(Boolean).length+selR.filter(Boolean).length,nAll=TT.inv.length+TT.red.length;
+    const ttGroup=(key,l,col)=>{const items=TT[key],allOn=items.every(([k])=>tsel[k]);return {l,dot:'width:10px;height:10px;border-radius:3px;background:'+col,allLabel:allOn?'Clear':'Select all',
+      all:()=>{const ns=Object.assign({},tsel);items.forEach(([k])=>{ns[k]=!allOn;});set({tsel:ns});},
+      items:items.map(([k,code,lab])=>({l:lab,code,on:!!tsel[k],tick:tsel[k]?'✓':'',box:'width:18px;height:18px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;'+(tsel[k]?'background:#e77817;border:2px solid #e77817':'background:#fff;border:2px solid #c9d0da'),pick:()=>set({tsel:Object.assign({},tsel,{[k]:!tsel[k]})})}))};};
+    const tt={nft:'Not plotted: TOCOB, TICOB (change of broker, non-financial).',open:s.ttOpen,toggle:()=>set({ttOpen:!s.ttOpen}),label:nOn===nAll?'All ('+nAll+')':nOn+' of '+nAll,groups:[ttGroup('inv','Investment','#073b78'),ttGroup('red','Redemption','#ef7f1a')],
+      showing:selI.filter(Boolean).length+' of '+TT.inv.length+' investment types and '+selR.filter(Boolean).length+' of '+TT.red.length+' redemption types',ti:L(ti),tr:L(trd)};
+    // ledger: id, iso date, txn type, folio, scheme, plan, bank, broker, nav, amount (₹), mode
+    const FO={'1234567890':['HDFC Mutual Fund','14 Mar 2016'],'2524567890':['HDFC Mutual Fund','02 Jun 2018'],'2468135790':['SBI Mutual Fund','20 Jul 2017'],'3141592650':['Axis Mutual Fund','11 Nov 2019'],'9876543210':['ICICI Prudential Mutual Fund','03 Feb 2020'],'5550001112':['Mirae Asset Mutual Fund','18 Nov 2024'],'7700112233':['ICICI Prudential SIF','10 Apr 2024'],'AIF3000217':['ICICI Prudential AIF','04 Nov 2022']};
+    const TX=[
+      ['TXN-2019-0115','2019-01-15','FPS · Fresh purchase systematic','1234567890','HDFC Flexi Cap Fund','SIP','HDFC ••••4521','HDFC Securities',1520.40,25000,'Auto debit'],
+      ['TXN-2019-0215','2019-02-15','APS · Additional purchase systematic','1234567890','HDFC Flexi Cap Fund','SIP','HDFC ••••4521','HDFC Securities',1545.20,25000,'Auto debit'],
+      ['TXN-2019-1111','2019-11-11','FP · Fresh purchase','3141592650','Axis Long Term Equity Fund','Lump sum','ICICI ••••7712','Axis MF (Direct)',48.20,2500000,'NEFT'],
+      ['TXN-2020-0203','2020-02-03','FPS · Fresh purchase systematic','9876543210','ICICI Pru Balanced Advantage','SIP','IDFC ••••1234','ICICI Securities',38.50,75000,'Auto debit'],
+      ['TXN-2020-0810','2020-08-10','FP · Fresh purchase','1234567890','HDFC Flexi Cap Fund','Lump sum','ICICI ••••7712','Direct',1380.65,300000,'NEFT'],
+      ['TXN-2021-0108','2021-01-08','FPS · Fresh purchase systematic','2468135790','SBI Blue Chip Fund','SIP','SBI ••••9087','SBI Cap',52.10,50000,'Auto debit'],
+      ['TXN-2021-0322','2021-03-22','APS · Additional purchase systematic','1234567890','HDFC Flexi Cap Fund','SIP','HDFC ••••4521','HDFC Securities',1612.30,25000,'Auto debit'],
+      ['TXN-2022-0405','2022-04-05','SI · Switch in','2524567890','HDFC Flexi Cap Fund','STP','HDFC ••••4521','Direct',1702.10,150000,'Switch'],
+      ['TXN-2023-0315','2023-03-15','AP · Additional purchase','1234567890','HDFC Flexi Cap Fund','Lump sum','HDFC ••••4521','Direct',1450.00,200000,'NEFT'],
+      ['TXN-2024-0630','2024-06-30','DR · Dividend reinvestment','9876543210','ICICI Pru Balanced Advantage','SIP','—','ICICI Securities',62.40,12400,'Reinvest'],
+      ['TXN-2024-8390','2024-11-18','FP · Fresh purchase','5550001112','Mirae Asset Large Cap Fund','Lump sum','HDFC ••••4521','Groww',104.30,3200000,'RTGS'],
+      ['TXN-2024-8501','2024-11-24','SO · Switch out','9876543210','ICICI Pru Balanced Advantage','SIP','—','ICICI Securities',66.10,-50000,'Switch'],
+      ['TXN-2024-8612','2024-12-01','PR · Partial redemption','3141592650','Axis Long Term Equity Fund','Lump sum','HDFC ••••4521','Axis MF (Direct)',92.60,-1800000,'NEFT'],
+      ['TXN-2024-8743','2024-12-08','APS · Additional purchase systematic','2468135790','SBI Blue Chip Fund','SIP','SBI ••••9087','SBI Cap',88.20,50000,'Auto debit'],
+      ['TXN-2024-8821','2024-12-12','FP · Fresh purchase','1234567890','HDFC Mid-Cap Opportunities','Lump sum','HDFC ••••4521','HDFC Securities',172.40,2500000,'NEFT'],
+      ['TXN-2024-6120','2024-04-10','FP · Fresh purchase','7700112233','ICICI Pru Magnum SIF – Equity Long-Short','Lump sum','HDFC ••••4521','ICICI Securities',10.00,1250000,'NEFT','SIF'],
+      ['TXN-2024-7705','2024-09-18','PR · Partial redemption','7700112233','ICICI Pru Magnum SIF – Equity Long-Short','Lump sum','HDFC ••••4521','ICICI Securities',11.40,-210000,'NEFT','SIF'],
+      ['TXN-2022-1104','2022-11-04','FP · Fresh purchase','AIF3000217','ICICI Pru Long-Short Fund (Cat III AIF)','Commitment','ICICI ••••7712','Direct',100.00,1500000,'RTGS','AIF'],
+      ['TXN-2023-0301','2023-03-01','FP · Fresh purchase','AIF3000217','ICICI Pru Private Credit Fund (Cat II AIF)','Commitment','ICICI ••••7712','Direct',100.00,1000000,'RTGS','AIF'],
+      ['TXN-2023-1103','2023-11-03','PR · Partial redemption','AIF3000217','ICICI Pru Long-Short Fund (Cat III AIF)','Commitment','ICICI ••••7712','Direct',104.20,-500000,'NEFT','AIF']];
+    const inr=v=>{const a=Math.abs(v),x=Math.round(a).toString(),last=x.slice(-3),rest=x.slice(0,-3);return (v<0?'−':'')+'₹'+(rest?rest.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+last:last);};
+    const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dfmt=iso=>{const [y,m,d]=iso.split('-');return d+' '+MN[+m-1]+' '+y;};
+    const txo=t=>({id:t[0],iso:t[1],date:dfmt(t[1]),type:t[2],folio:t[3],scheme:t[4],plan:t[5],bank:t[6],broker:t[7],nav:'₹'+t[8].toFixed(2),units:(Math.abs(t[9])/t[8]).toLocaleString('en-IN',{minimumFractionDigits:3,maximumFractionDigits:3}),amt:inr(t[9]),raw:t[9],mode:t[10],so:t[11]||'MF',astyle:'text-align:right;font-weight:800;color:'+(t[9]<0?'#b3261e':'#1a1414')});
+    const ALL=TX.map(txo).filter(t=>soOk(t.so)).sort((a,b)=>a.iso<b.iso?1:-1);
+    const inRange=t=>(!s.from||t.iso>=s.from)&&(!s.to||t.iso<=s.to);
+    const txF=ALL.filter(inRange);
+    // per folio + scheme + plan lines (current value and returns from holdings feed)
+    const CUR={'1234567890|HDFC Flexi Cap Fund|SIP':98400,'1234567890|HDFC Flexi Cap Fund|Lump sum':612000,'1234567890|HDFC Mid-Cap Opportunities|Lump sum':2562000,'2524567890|HDFC Flexi Cap Fund|STP':171300,'2468135790|SBI Blue Chip Fund|SIP':112600,'3141592650|Axis Long Term Equity Fund|Lump sum':2918000,'9876543210|ICICI Pru Balanced Advantage|SIP':58200,'5550001112|Mirae Asset Large Cap Fund|Lump sum':3310000,'7700112233|ICICI Pru Magnum SIF – Equity Long-Short|Lump sum':1080000,'AIF3000217|ICICI Pru Long-Short Fund (Cat III AIF)|Commitment':1020000,'AIF3000217|ICICI Pru Private Credit Fund (Cat II AIF)|Commitment':700000};
+    const pct=(cur,inv,red)=>{const r=(cur+red-inv)/inv*100;return (r>=0?'+':'−')+Math.abs(r).toFixed(2)+'%';};
+    const rcol=t=>'font-size:14px;font-weight:800;color:'+(t[0]==='−'?'#b3261e':'#1e7a4c');
+    const lineMap={};ALL.slice().reverse().forEach(t=>{const k=t.folio+'|'+t.scheme+'|'+t.plan;(lineMap[k]=lineMap[k]||[]).push(t);});
+    const schemeFolios={};Object.keys(lineMap).forEach(k=>{const [f,sc]=k.split('|');(schemeFolios[sc]=schemeFolios[sc]||new Set()).add(f);});
+    const PLANC={SIP:['#eef1fc','#4f6dd0'],'Lump sum':['#fff8f6','#b4500a'],STP:['#f0fdf4','#1e7a4c'],SWP:['#f5f5f5','#0a192f']};
+    const FOv=Object.keys(FO).filter(f=>Object.keys(lineMap).some(k=>k.startsWith(f+'|')));
+    const folios=FOv.map((fno,fi)=>{const keys=Object.keys(lineMap).filter(k=>k.startsWith(fno+'|'));let fInv=0,fCur=0,fRed=0;
+      const lines=keys.map((k,li)=>{const tx=lineMap[k],[,sc,plan]=k.split('|'),inv=tx.filter(t=>t.raw>0).reduce((a,t)=>a+t.raw,0),red=-tx.filter(t=>t.raw<0).reduce((a,t)=>a+t.raw,0),cur=CUR[k]||inv,ret=pct(cur,inv,red);fInv+=inv;fCur+=cur;fRed+=red;
+        const others=[...schemeFolios[sc]].filter(x=>x!==fno),lk=fno+'#'+li,op=!!s.lopen[lk];
+        return {scheme:sc,type:plan,typeStyle:'font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:'+(PLANC[plan]||PLANC.SWP)[0]+';color:'+(PLANC[plan]||PLANC.SWP)[1],
+          alsoIn:others.length>0,alsoText:'Also held in folio '+others.join(', '),start:tx[0].date,txc:tx.length+' transaction'+(tx.length>1?'s':''),inv:inr(inv),cur:inr(cur),ret,rstyle:rcol(ret),
+          tx:tx.slice().reverse(),open:op,chev:'flex:none;transition:transform .2s;transform:rotate('+(op?90:0)+'deg)',toggle:()=>set({lopen:Object.assign({},s.lopen,{[lk]:!op})})};});
+      const op=!!s.fopen[fno],ret=pct(fCur,fInv,fRed);
+      return {no:fno,amc:FO[fno][0],created:FO[fno][1],count:lines.length+' scheme line'+(lines.length>1?'s':''),inv:inr(fInv),cur:inr(fCur),ret,rstyle:rcol(ret).replace('13px','14px'),lines,open:op,
+        box:'border:1px solid '+(op?'#f3b27a':'#eef0f2')+';border-radius:16px;overflow:hidden',chev:'flex:none;transition:transform .2s;transform:rotate('+(op?90:0)+'deg)',toggle:()=>set({fopen:Object.assign({},s.fopen,{[fno]:!op})})};});
+    // scheme view (across folios)
+    const SCH={};Object.keys(lineMap).forEach(k=>{const [f,sc]=k.split('|');(SCH[sc]=SCH[sc]||[]).push(k);});
+    const q=s.query.trim().toLowerCase();
+    const schemes=Object.keys(SCH).map((sc,i)=>({sc,i})).filter(({sc})=>!q||(sc+FO[lineMap[SCH[sc][0]][0].folio][0]).toLowerCase().includes(q)).map(({sc,i})=>{const ks=SCH[sc],tx=ks.flatMap(k=>lineMap[k]).sort((a,b)=>a.iso<b.iso?1:-1);
+      const inv=tx.filter(t=>t.raw>0).reduce((a,t)=>a+t.raw,0),red=-tx.filter(t=>t.raw<0).reduce((a,t)=>a+t.raw,0),cur=ks.reduce((a,k)=>a+(CUR[k]||0),0),ret=pct(cur,inv,red),fl=[...new Set(ks.map(k=>k.split('|')[0]))],plans=[...new Set(ks.map(k=>k.split('|')[2]))],op=!!s.open[sc];
+      return {title:sc,sub:FO[fl[0]][0]+'  ·  '+plans.join(' + ')+'  ·  '+(fl.length>1?fl.length+' folios: ':'Folio ')+fl.join(', '),inv:inr(inv),cur:inr(cur),ret,rstyle:rcol(ret).replace('13px','14px'),open:op,hist:tx,hcount:tx.length,
+        box:'border:1px solid '+(op?'#f3b27a':'#eef0f2')+';border-radius:16px;overflow:hidden',chev:'flex:none;transition:transform .2s;transform:rotate('+(op?90:0)+'deg)',toggle:()=>set({open:Object.assign({},s.open,{[sc]:!op})})};});
+    const IVT=[['tx','Transaction history',ALL.length],['scheme','Scheme view',Object.keys(SCH).length],['folio','Folio view',FOv.length]];
+    const ivTabs=IVT.map(([k,l,c])=>{const on=s.ivTab===k;return {l,c,on,pick:()=>set({ivTab:k}),style:'border:0;background:none;padding:12px 16px;font-size:14px;font-weight:'+(on?800:600)+';color:'+(on?'#0a192f':'#5c6e89')+';border-bottom:2px solid '+(on?'#e77817':'transparent')+';margin-bottom:-1px',bstyle:'font-size:12px;font-weight:800;border-radius:999px;padding:1px 6px;margin-left:4px;'+(on?'color:#fff;background:#dc6009':'background:#e5e8eb;color:#0a192f')};});
+    const iv={isTx:s.ivTab==='tx',isScheme:s.ivTab==='scheme',isFolio:s.ivTab==='folio',from:s.from,to:s.to,onFrom:e=>set({from:e.target.value}),onTo:e=>set({to:e.target.value}),clearDates:()=>set({from:'',to:''}),
+      txns:txF,noTx:txF.length===0,txCount:'Showing '+txF.length+' of '+ALL.length+' transactions since inception'+(s.from||s.to?' (date filter on)':'')};
+    // ===== connected accounts network
+    const RC={High:'#b3261e',Medium:'#e77817',Low:'#1e7a4c','Not rated':'#3f4652'};
+    const X={rm:{ents:['AMC','GIFT City'],subs:{MF:74.2,SIF:12.5,AIF:25.0},cur:89.4,red:27.6},sunita:{ents:['AMC'],subs:{MF:18.4},cur:21.0,red:2.0},arun:{ents:['AMC'],subs:{MF:6.2},cur:7.1,red:0},preethi:{ents:['AMC','GIFT City'],subs:{MF:30.0,AIF:12.0},cur:47.5,red:3.5},
+      rkv:{ents:['AMC'],subs:{MF:130,PMS:80},cur:186,red:40},kavya:{ents:['AMC'],subs:{MF:3.5},cur:4.1,red:0},alpha:{ents:['AMC','Dubai'],subs:{AIF:75},cur:69.2,red:2.0},priya:{ents:['AMC'],subs:{MF:9.8},cur:11.2,red:0},
+      mehta:{ents:['AMC'],subs:{PMS:140},cur:112,red:10},cz:{ents:['AMC','Dubai'],subs:{MF:28},cur:12.3,red:9},nairtex:{ents:['AMC'],subs:{MF:15},cur:16.4,red:0}};
+    const I=(cat,sub,inv,cur,fol,kyc,contact,cases)=>({inv:true,rows:[['Investor category',cat],['Sub-operations',sub],['Total investment (inception)',inv],['Current holding',cur],['Folios',fol],['KYC status',kyc],['Contact',contact]],cases});
+    const R=(rec,src,contact,cases)=>({inv:false,rows:[['Recorded as',rec],['Source of record',src],['Contact on record',contact]],cases});
+    // id, name, short, type, risk, score, pan, flags, level, tree parent, tab group, x, y, info
+    const ND=[
+      ['rm','Rajesh K. Malhotra','Rajesh K. M.','ind','High',78,'ABCPQ7823R',['PEP','World-Check'],0,null,null,520,360,I('Individual · Resident','MF · SIF · AIF','₹1.12 Cr','₹89.4 L','41','Verified','+91 98200 ••345 · rkm@rkventures.com','3 linked cases')],
+      ['sunita','Sunita R.','Sunita R.','ind','Low',22,'DEFTU4812K',[],1,'rm','joint',400,215,I('Individual · Resident','MF','₹18.4 L','₹21.0 L','3','Verified','+91 98111 ••902','No linked cases')],
+      ['arun','Arun R.','Arun R.','ind','Low',18,'GIJKL7002M',[],1,'rm','joint',610,195,I('Individual · Resident','MF','₹6.2 L','₹7.1 L','1','Verified','+91 97690 ••114','No linked cases')],
+      ['preethi','Preethi Malhotra','Preethi M.','ind','Medium',41,'HJKLM9234N',[],1,'rm','nominee',735,300,I('Individual · Resident','MF · AIF','₹42.0 L','₹47.5 L','4','Verified','+91 98200 ••345 · rkm@rkventures.com','1 linked case')],
+      ['rkv','RK Ventures Pvt Ltd','RK Ventures','org','High',82,'LNOPQ5501P',['Sanctions','Public domain'],1,'rm','ubo',715,470,I('Non-individual · Private Ltd','MF · PMS','₹2.10 Cr','₹1.86 Cr','6','Verified','accounts@rkventures.com','2 linked cases')],
+      ['sailee','Sailee Consultants','Sailee Cons.','org','Medium',47,'MNOPQ6612Q',[],1,'rm','entity',610,600,R('Director-linked company of Rajesh (MCA)','MCA director records','info@saileecons.in','No linked cases')],
+      ['deepak','Deepak Sharma','Deepak S.','ind','Medium',55,'NOPQR7723R',[],1,'rm','poa',440,580,R('POA holder on 3 of Rajesh’s folios','POA registered 12 Jun 2021','+91 99870 ••219','1 linked case')],
+      ['kavya','Kavya R.','Kavya R.','ind','Low',8,'PQRST9945T',[],1,'rm','dependent',290,335,I('Individual · Minor','MF','₹3.5 L','₹4.1 L','1','Verified (guardian)','Via guardian Rajesh K. Malhotra','No linked cases')],
+      ['alpha','Alpha Trading LLP','Alpha Trading','org','High',91,'OPQRS8834S',['PEP','Sanctions','FATF'],1,'rm','entity',320,480,I('Non-individual · LLP','AIF','₹75.0 L','₹69.2 L','2','Under review','+91 98200 ••345','3 linked cases')],
+      ['sandeep','Sandeep R.','Sandeep R.','ind','Low',10,'QRSTU1056U',[],2,'sunita','joint',270,95,R('Nominee on Sunita R.’s folios','Nomination form, MF registration','+91 98111 ••560','No linked cases')],
+      ['priya','Priya Nair','Priya N.','ind','Low',15,'RSTUV2167V',[],2,'arun','joint',700,75,I('Individual · Resident','MF','₹9.8 L','₹11.2 L','2','Verified','+91 99300 ••871','No linked cases')],
+      ['pj','Prakash Jain','Prakash J.','ind','High',88,'STUVW3278W',['Sanctions','World-Check'],2,'rkv','ubo',905,520,R('Director, RK Ventures Pvt Ltd','MCA director records','pj@zenithexports.com','2 linked cases')],
+      ['mehta','Mehta Bullion Co.','Mehta Bullion','org','High',76,'TUVWX4389X',['Sanctions'],2,'alpha','entity',150,575,I('Non-individual · Partnership','PMS','₹1.40 Cr','₹1.12 Cr','2','Verified','ops@mehtabullion.in','1 linked case')],
+      ['cz','Chirag Zaveri','Chirag Z.','ind','High',84,'UVWXY5490Y',['FATF','Public domain'],3,'pj','ubo',1060,430,I('Individual · NRI','MF','₹28.0 L','₹12.3 L','2','Verified','+971 50 ••4421','1 linked case')],
+      ['zenith','Zenith Exports','Zenith Exp.','org','Medium',52,'VWXYZ6501Z',[],3,'pj','ubo',1040,630,R('Third-party payer for Prakash Jain','Bank payment records','accounts@zenithexports.com','No linked cases')],
+      ['nairtex','Nair Textiles','Nair Textiles','org','Low',20,'WXYZA7612A',[],3,'priya','joint',870,40,I('Non-individual · Proprietorship','MF','₹15.0 L','₹16.4 L','1','Verified','+91 99300 ••871','No linked cases')]];
+    const ED=[['rm','sunita','Joint holder on Rajesh’s folio',['Joint holding · Folio 1234567890','Address: Dongri, Mumbai 400009'],'IPRU records'],['rm','arun','Joint holder on Rajesh’s folio',['Joint holding · Folio 2468135790','Bank a/c: ICICI ••7712'],'IPRU records'],['rm','preethi','Nominee on Rajesh’s folios',['Nominee · 6 folios','Mobile: +91 98200 ••345','Email: rkm@rkventures.com'],'IPRU records'],['rm','rkv','UBO · 62% stake',['PAN: ABCPQ7823R (UBO declaration)'],'IPRU records'],['rm','alpha','Connected entity',['Mobile: +91 98200 ••345'],'IPRU records'],['rm','deepak','POA holder on Rajesh’s folios',['POA · 3 folios'],'IPRU records'],['rm','kavya','Minor dependent of Rajesh',['Guardian: Rajesh K. Malhotra'],'IPRU records'],['rm','sailee','Director (4 cos.)',['Director (MCA) · DIN 07845512','Address: Dongri, Mumbai 400009'],'MCA'],
+      ['rkv','deepak','Authorised signatory',['Signatory','Mobile: +91 99870 ••219'],'IPRU records'],['sailee','rkv','Shared address',['Registered address: Nariman Point, Mumbai 400021'],'MCA'],['kavya','sunita','Alternate guardian',['Guardian (alt.): Sunita R.'],'IPRU records'],['rkv','pj','Director',['Director (MCA) · DIN 05521873','Email: pj@zenithexports.com'],'MCA'],['alpha','mehta','Counterparty',['Bank a/c: Kotak ••6620'],'IPRU records'],['arun','priya','Joint holder',['Joint holding · Folio 7781203345'],'IPRU records'],['sunita','sandeep','Nominee',['Nominee · Folio 4410982231'],'IPRU records'],['pj','cz','Associate',['Mobile: +971 50 ••4421'],'World-Check'],['pj','zenith','Third-party payer',['Bank a/c: Axis ••3307'],'IPRU records'],['priya','nairtex','Proprietor',['PAN: RSTUV2167V'],'IPRU records'],['alpha','pj','Named together in a news report',['News article · 14 Oct 2024'],'Public domain',{t:'Bullion traders under ED scanner over round-tripping; partners named',pub:'Business Daily (sample source)',d:'14 Oct 2024',u:'https://example.com/news/bullion-traders-ed-scanner'}]];
+    const FC={'Sanctions':'S','World-Check':'WC','FATF':'F','PEP':'P','Public domain':'PD'};
+    const G={};ND.forEach(d=>{G[d[0]]={id:d[0],name:d[1],short:d[2],org:d[3]==='org',risk:d[13].inv?d[4]:'Not rated',score:d[5],pan:d[6],flags:d[7],lv:d[8],parent:d[9],grp:d[10],x:d[11],y:d[12],info:d[13],kids:[]};});
+    ND.forEach(d=>{if(d[9])G[d[9]].kids.push(d[0]);});
+    const adj={};ED.forEach(([a,b,role,params])=>{(adj[a]=adj[a]||[]).push({to:b,role,params});(adj[b]=adj[b]||[]).push({to:a,role,params});});
+    const edgeOf=(a,b)=>ED.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));
+    const paths=t=>{const out=[];const go=(n,p)=>{if(p.length>5)return;if(n===t){out.push(p.slice());return;}(adj[n]||[]).forEach(e=>{if(!p.includes(e.to)){p.push(e.to);go(e.to,p);p.pop();}});};go('rm',['rm']);return out.sort((a,b)=>a.length-b.length);};
+    const hopsOf=p=>{let h=[];for(let i=0;i<p.length-1;i++){const e=edgeOf(p[i],p[i+1]);h.push({from:G[p[i]].name,to:G[p[i+1]].name,role:e[2],params:e[3],src:'Source: '+e[4],art:!!e[5],artTitle:e[5]?e[5].t:'',artMeta:e[5]?e[5].pub+' · '+e[5].d:'',artUrl:e[5]?e[5].u:'',srcStyle:'font-size:12px;font-weight:700;color:'+(e[4]==='IPRU records'?'#1e7a4c':'#5c6e89')});}if(h.length>4)h=[h[0],{to:'…',role:(h.length-3)+' intermediate links',params:[],src:'',srcStyle:'',art:false},...h.slice(-2)];return h;};
+    const degree=n=>n.lv===0?'Main account':['','1st','2nd','3rd'][n.lv]+' degree';
+    const typeLabel=n=>n.org?'Non-individual':'Individual';
+    const z=s.zoom,full=s.full,vpW=(this.vpEl&&this.vpEl.clientWidth)||(full?1100:560),vpH=(this.vpEl&&this.vpEl.clientHeight)||520;
+    const pan=s.pan||{x:Math.round(vpW/2-G.rm.x*z),y:Math.round(vpH/2-G.rm.y*z)};
+    const vis=id=>{const n=G[id];if(id==='rm')return true;return (n.lv<=s.depth||!!s.exp[n.parent])&&vis(n.parent);};
+    const passes=id=>{const n=G[id];if(id==='rm')return true;const fs=Object.keys(s.fsel).filter(k=>s.fsel[k]);const rs=Object.keys(s.relSel).filter(k=>s.relSel[k]);return (!rs.length||rs.includes(n.grp))&&s.risk[n.risk]&&(!fs.length||n.flags.some(f=>fs.includes(f)));};
+    const focus=(!s.dragging&&s.hover)||s.sel;
+    const hot=new Set();if(focus!=='rm'){const fp=paths(focus)[0]||[];for(let i=0;i<fp.length-1;i++)hot.add([fp[i],fp[i+1]].sort().join('|'));}
+    const edgeStyle=(a,b,dash,col,w,o)=>{const dx=b.x-a.x,dy=b.y-a.y;return 'left:'+a.x+'px;top:'+a.y+'px;width:'+Math.round(Math.hypot(dx,dy))+'px;transform:rotate('+(Math.atan2(dy,dx)*180/Math.PI).toFixed(2)+'deg);border-top:'+w+'px '+dash+' '+col+';opacity:'+o;};
+    // line style = where the link came from: solid = IPRU's own records, dashed = outside source (MCA, World-Check, public domain). Orange = route to the hovered/selected person.
+    const edges=ED.filter(e=>vis(e[0])&&vis(e[1])).map(([a,b,,,src])=>{const A=G[a],B=G[b],h=hot.has([a,b].sort().join('|')),ext=src!=='IPRU records',ok=passes(a)&&passes(b);
+      return {style:edgeStyle(A,B,ext?'dashed':'solid',h?'#e77817':'#7c8aa0',h?3:2,!ok?0.08:(h?1:0.7))};});
+    const guard=fn=>()=>{if(this.moved)return;fn();};
+    const nodes=Object.values(G).filter(n=>vis(n.id)).map(n=>{const sz=n.lv===0?68:[0,50,44,40][n.lv],ok=passes(n.id),isSel=s.sel===n.id,hid=n.kids.filter(k=>!vis(k)),expd=!!s.exp[n.id]&&n.lv>=s.depth;
+      return {id:n.id,org:n.org,ind:!n.org,short:n.short,role:n.lv===0?'Main account':edgeOf(n.parent,n.id)[2],aria:n.name+', '+typeLabel(n)+', '+n.risk+' risk'+(n.flags.length?', flags: '+n.flags.join(', '):''),
+        style:'left:'+(n.x-sz/2)+'px;top:'+(n.y-sz/2)+'px;width:'+sz+'px;height:'+sz+'px;color:'+RC[n.risk]+';background:'+(n.lv===0?'#fff8f6':(n.risk==='Not rated'?'#eef0f2':'#fff'))+';border:'+(n.lv===0?4:3)+'px solid '+RC[n.risk]+';opacity:'+(ok?1:0.18)+';box-shadow:'+(isSel?'0 0 0 6px '+RC[n.risk]+'33,0 6px 16px rgba(10,25,47,.18)':(s.hover===n.id?'0 6px 16px rgba(10,25,47,.18)':'0 1px 3px rgba(10,25,47,.08)'))+';z-index:'+(isSel?4:3)+';cursor:pointer',
+        lstyle:'left:'+(n.x-70)+'px;top:'+(n.y+sz/2+4)+'px;opacity:'+(ok?1:0.18)+';z-index:2',fl:n.flags.map(f=>({c:FC[f]||f,t:f})),hasFl:n.flags.length>0,fwrap:'position:absolute;left:'+(n.x-70)+'px;width:140px;top:'+(n.y+sz/2+40)+'px;display:flex;justify-content:center;gap:3px;opacity:'+(ok?1:0.18)+';z-index:2',
+        hasMore:hid.length>0||expd,moreLabel:hid.length?'+'+hid.length:'−',moreAria:hid.length?'Show '+hid.length+' more connections of '+n.name:'Collapse connections of '+n.name,
+        moreStyle:'position:absolute;left:'+(n.x+sz/2-12)+'px;top:'+(n.y-sz/2-8)+'px;min-width:24px;height:22px;padding:0 6px;border-radius:999px;border:2px solid #fff;background:#0a192f;color:#fff;font-size:12px;font-weight:800;z-index:5;opacity:'+(ok?1:0.18),
+        expand:guard(()=>set({exp:Object.assign({},s.exp,{[n.id]:!s.exp[n.id]})})),
+        pick:guard(()=>set({sel:n.id})),enter:()=>{if(!this.dr)set({hover:n.id});},leave:()=>set({hover:null})};});
+    // hover popup
+    let pop={show:false};
+    if(s.hover&&!s.dragging&&vis(s.hover)){const n=G[s.hover],sz=n.lv===0?68:[0,50,44,40][n.lv],sx=pan.x+n.x*z,sy=pan.y+n.y*z,W=320;
+      let left=sx>vpW/2?sx-W-sz*z/2-14:sx+sz*z/2+14;left=Math.max(8,Math.min(left,vpW-W-8));const top=Math.max(8,Math.min(sy-60,vpH-380));
+      const ps=n.id==='rm'?[]:paths(n.id),routes=ps.slice(0,2).map((p,i)=>({label:(i===0?'Shortest route':'Also linked via')+' · '+(p.length-1)+(p.length===2?' link':' links'),hops:hopsOf(p)}));
+      pop={show:true,ctx:n.id!=='rm',ctxText:'Seen from Rajesh K. Malhotra’s records (primary investor)',org:n.org,ind:!n.org,name:n.name,typeLabel:typeLabel(n),degree:degree(n),risk:n.risk,flags:n.flags,hasFlags:n.flags.length>0,routes,
+        heading:n.id==='rm'?'Main account · investor under review':'How connected to Rajesh K. Malhotra',hasMoreRoutes:ps.length>2,moreRoutes:'+'+(ps.length-2)+' more route'+(ps.length>3?'s':'')+' in the full view',
+        foot:(n.id==='rm'?'This Investor 360 is for this account':'Click to load profile')+' · '+(n.info.inv?'IPRU investor':'Not an IPRU investor'),
+        avatar:'width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:'+RC[n.risk]+';border:2px solid '+RC[n.risk],
+        style:'position:absolute;left:'+Math.round(left)+'px;top:'+Math.round(top)+'px;width:'+W+'px;background:#fff;border-radius:14px;border:1px solid #eef0f2;box-shadow:0 12px 32px rgba(10,25,47,.2);padding:12px;display:flex;flex-direction:column;gap:8px;z-index:20;pointer-events:none'};}
+    // profile panel
+    const S=G[s.sel],sp=S.id==='rm'?[]:paths(S.id);
+    const p={isMain:S.id==='rm',name:S.name,pan:S.pan,risk:S.risk,score:S.score,flags:S.flags,org:S.org,ind:!S.org,typeLabel:typeLabel(S),notMain:S.id!=='rm',ctx:S.id==='rm'?'Main account':degree(S)+' connection',
+      ctxStyle:'font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;'+(S.id==='rm'?'background:#fff8f6;color:#dc6009':'background:#eef1fc;color:#4f6dd0'),
+      avatar:'width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:'+RC[S.risk]+';border:3px solid '+RC[S.risk]+';background:#fff',
+      invLabel:S.info.inv?'✓ IPRU investor':'Not an IPRU investor',invStyle:'font-size:12px;font-weight:800;padding:3px 10px;border-radius:8px;'+(S.info.inv?'background:#f0fdf4;color:#1e7a4c':'background:#f5f5f5;color:#5c6e89'),
+      inv:!!S.info.inv,ents:(X[S.id]||{}).ents||[],rate:(S.score/25).toFixed(1),rateStyle:'font-size:22px;font-weight:900;line-height:1.1;color:'+RC[S.risk],rateLblStyle:'font-size:12px;font-weight:800;color:'+RC[S.risk],
+      subs:SO.filter(o=>((X[S.id]||{}).subs||{})[o[0]]).map(o=>({code:o[0],style:'display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;background:'+o[6]+';color:'+o[5]+';border:1px solid '+o[5]+'33'})),
+      stats:(()=>{const x=X[S.id];if(!x)return [];const inv=Object.values(x.subs).reduce((a,b)=>a+b,0),r=x.cur+x.red-inv;return [['Invested',fmtL(inv)],['Current',fmtL(x.cur)],['Redeemed',fmtL(x.red)],['Return',(r>=0?'+':'−')+fmtL(Math.abs(r)),r>=0?'#1e7a4c':'#b3261e']].map(([l,v,c])=>({l,v,vs:'font-size:13px;font-weight:900;white-space:nowrap;color:'+(c||'#1a1414')}));})(),
+      rows:[['PAN',S.pan]].concat(S.info.inv?S.info.rows.filter(r=>['Investor category','Folios','KYC status','Contact'].includes(r[0])):S.info.rows).concat([['Linked cases',S.info.cases]]),nonInv:!S.info.inv,canOpen:S.info.inv&&S.id!=='rm',cases:S.info.cases,hops:sp[0]?hopsOf(sp[0]):[],hasAlt:sp.length>1,alt:'Also linked through '+(sp.length-1)+' other route'+(sp.length>2?'s':'')+'. Hover the person in the network to see them.'};
+    // connection summary (default panel) at the current depth
+    const net=Object.values(G).filter(n=>n.id!=='rm'&&vis(n.id)),lvlTxt={1:'1 level',2:'2 levels',3:'3 levels'}[s.depth];
+    const visE=ED.filter(e=>vis(e[0])&&vis(e[1])),flagged=net.filter(n=>n.flags.length);
+    const caseN=net.reduce((a,n)=>a+(parseInt(n.info.cases)||0),0);
+    const sm={scope:'Showing '+lvlTxt+' · '+net.length+' connections, '+visE.length+' links',
+      tiles:[[net.length,'Connections','#1a1414'],[net.filter(n=>n.lv===1).length,'Direct (1st degree)','#1a1414'],[net.filter(n=>n.lv>1).length,'Indirect (2nd+ degree)','#1a1414'],[flagged.length,'With screening flags','#b3261e']].map(([v,l,c])=>({v,l,vstyle:'font-size:22px;font-weight:900;color:'+c})),
+      flags:Object.keys(FC).map(f=>{const n=net.filter(x=>x.flags.includes(f)).length,on=!!s.fsel[f];return {c:FC[f],l:f,n,on,pick:()=>set({fsel:Object.assign({},s.fsel,{[f]:!on})}),
+        style:'display:flex;align-items:center;gap:8px;width:100%;border:1px solid '+(on?'#b3261e':'#eef0f2')+';background:'+(on?'#fff2f2':'#fff')+';border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600;color:'+(n?'#0a192f':'#9aa7ba')};}),
+      top:flagged.slice().sort((a,b)=>b.flags.length-a.flags.length||b.score-a.score).slice(0,3).map(n=>({name:n.name,sub:degree(n)+' · '+(n.lv===1?edgeOf('rm',n.id)[2]:'via '+G[n.parent].short),fl:n.flags.map(f=>FC[f]),pick:()=>set({sel:n.id})})),
+      rels:[['Joint holders','joint'],['Nominees','nominee'],['UBO','ubo'],['POA holders','poa'],['Dependents','dependent'],['Entities / directors','entity']].map(([l,k])=>[l,net.filter(n=>n.grp===k).length]),
+      comp:[['Individuals',net.filter(n=>!n.org).length],['Non-individuals',net.filter(n=>n.org).length],['IPRU investors',net.filter(n=>n.info.inv).length],['Not IPRU investors',net.filter(n=>!n.info.inv).length],['Links from IPRU records',visE.filter(e=>e[4]==='IPRU records').length],['Links from external sources',visE.filter(e=>e[4]!=='IPRU records').length],['Linked cases across connections',caseN]]};
+    // table + tabs
+    const order=Object.values(G).filter(n=>n.id!=='rm'&&vis(n.id)&&passes(n.id)).sort((a,b)=>a.lv-b.lv||b.score-a.score);
+    const caRows=order.map(n=>{const e=edgeOf(n.parent,n.id);return {name:n.name,pan:n.pan,risk:n.risk,degree:degree(n),rel:e[2]+(n.lv>1?' · via '+G[n.parent].short:''),params:e[3],src:'Source: '+e[4],srcStyle:'font-size:12px;font-weight:700;margin-top:3px;color:'+(e[4]==='IPRU records'?'#1e7a4c':'#5c6e89'),
+      flagText:n.flags.length?n.flags.join(' · '):'—',fstyle:'font-weight:800;color:'+(n.flags.length?'#b3261e':'#9aa7ba'),org:n.org,ind:!n.org,ico:'width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid '+RC[n.risk]+';color:'+RC[n.risk],
+      trstyle:'cursor:pointer;background:'+(s.sel===n.id?'#fff8f6':(s.hover===n.id?'#fafbfc':'#fff'))+';box-shadow:'+(s.sel===n.id?'inset 3px 0 0 #e77817':'none'),
+      pick:()=>set({sel:n.id}),enter:()=>set({hover:n.id}),leave:()=>set({hover:null})};});
+    const TB=[['all','All'],['joint','Joint Holders'],['nominee','Nominees'],['ubo','UBO'],['poa','POA'],['dependent','Dependents'],['entity','Entities']];
+    const relAny=Object.values(s.relSel).some(Boolean);
+    const chip=(on)=>'display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid '+(on?'#e77817':'#e5e8eb')+';background:'+(on?'#fff8f6':'#fff')+';color:'+(on?'#b4500a':'#0a192f');
+    const cbadge=(on)=>'font-size:13px;font-weight:800;border-radius:999px;padding:1px 7px;'+(on?'color:#fff;background:#dc6009':'background:#e5e8eb;color:#0a192f');
+    const caRels=TB.map(([k,l])=>{const on=k==='all'?!relAny:!!s.relSel[k];return {l,on,c:Object.values(G).filter(n=>n.id!=='rm'&&vis(n.id)&&(k==='all'||n.grp===k)).length,style:chip(on),bstyle:cbadge(on),
+      pick:()=>set({relSel:k==='all'?{}:Object.assign({},s.relSel,{[k]:!s.relSel[k]})})};});
+    const riskToggles=['High','Medium','Low','Not rated'].map(r=>{const on=s.risk[r];return {l:r,on,dot:'width:8px;height:8px;border-radius:50%;display:inline-block;background:'+(on?RC[r]:'#c9d0da'),style:'display:flex;align-items:center;gap:5px;border:1px solid '+(on?'#e5e8eb':'#eef0f2')+';background:'+(on?'#fff':'#f5f5f5')+';border-radius:999px;padding:0 11px;min-height:32px;font-size:13px;font-weight:700;color:'+(on?'#0a192f':'#9aa7ba'),pick:()=>set({risk:Object.assign({},s.risk,{[r]:!on})})};});
+    const zoomTo=nz=>{nz=Math.max(0.6,Math.min(1.4,Math.round(nz*10)/10));const cx=vpW/2,cy=vpH/2;set({zoom:nz,pan:{x:cx-(cx-pan.x)*nz/z,y:cy-(cy-pan.y)*nz/z}});};
+    const flagToggles=Object.keys(FC).map(f=>{const on=!!s.fsel[f];return {l:f,c:FC[f],on,tick:on?'✓':'',box:'width:18px;height:18px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;'+(on?'background:#e77817;border:2px solid #e77817':'background:#fff;border:2px solid #c9d0da'),pick:()=>set({fsel:Object.assign({},s.fsel,{[f]:!on})}),style:'display:flex;align-items:center;gap:5px;border:1px solid '+(on?'#b3261e':'#e5e8eb')+';background:'+(on?'#fff2f2':'#fff')+';border-radius:999px;padding:0 11px 0 5px;min-height:32px;font-size:13px;font-weight:700;color:'+(on?'#b3261e':'#0a192f')};});
+    const nFlag=Object.values(s.fsel).filter(Boolean).length;
+    const ca={scrOpen:!!s.scrOpen,scrToggle:()=>set({scrOpen:!s.scrOpen}),scrLabel:nFlag?nFlag+' selected':'All flags',scrBtn:'display:flex;align-items:center;gap:8px;min-height:34px;border-radius:999px;padding:0 14px;font-size:14px;font-weight:700;border:1px solid '+(nFlag?'#b3261e':'#e5e8eb')+';background:'+(nFlag?'#fff2f2':'#fff')+';color:'+(nFlag?'#b3261e':'#0a192f'),views:[['map','Map view'],['list','List view']].map(([k,l])=>({l,on:s.caView===k,style:this.seg(s.caView===k),pick:()=>set({caView:k,hover:null})})),isMap:s.caView==='map',isList:s.caView==='list',flagToggles,anyFlag:Object.values(s.fsel).some(Boolean),clearFlags:()=>set({fsel:{}}),count:Object.values(G).filter(n=>n.id!=='rm'&&vis(n.id)).length+' shown',rels:caRels,anyFilter:relAny||Object.values(s.fsel).some(Boolean)||!s.risk.High||!s.risk.Medium||!s.risk.Low,clearAll:()=>set({relSel:{},fsel:{},risk:{High:true,Medium:true,Low:true,'Not rated':true}}),fullLabel:full?'Exit full view':'Open full view',rows:caRows,noRows:caRows.length===0,edges,nodes,riskToggles,full,notFull:!full,
+      depths:[[1,'1'],[2,'2'],[3,'3']].map(([d,l])=>({l,style:this.seg(s.depth===d)+';min-width:36px;padding:4px 12px',pick:()=>set({depth:d,exp:{}})})),
+      toggleFull:()=>set({full:!full,pan:null,hover:null}),backToMain:()=>set({sel:'rm'}),recenter:()=>set({pan:null,zoom:1}),zoomIn:()=>zoomTo(z+0.2),zoomOut:()=>zoomTo(z-0.2),zoomLabel:Math.round(z*100)+'%',
+      vpRef:el=>{this.vpEl=el;},
+      down:e=>{this.dr={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y};this.moved=false;},
+      move:e=>{if(!this.dr)return;const dx=e.clientX-this.dr.x,dy=e.clientY-this.dr.y;if(!this.moved&&Math.abs(dx)+Math.abs(dy)<4)return;this.moved=true;set({dragging:true,hover:null,pan:{x:this.dr.px+dx,y:this.dr.py+dy}});},
+      up:()=>{if(this.dr){this.dr=null;if(s.dragging)set({dragging:false});setTimeout(()=>{this.moved=false;},0);}},
+      bodyStyle:full?'position:fixed;inset:0;z-index:30;background:#f8f8f8;padding:20px;display:flex;flex-direction:column;gap:16px':'display:flex;flex-direction:column;gap:16px',
+      rowStyle:full?'display:flex;gap:16px;flex:1;min-height:0':'display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;height:'+(s.caView==='map'?'auto':'auto'),
+      profStyle:'background:#fff;border:1px solid #eef0f2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:auto;'+(full?'flex:0 0 30%':'flex:3 1 300px;max-height:690px'),
+      mainStyle:'flex:7 1 560px;min-width:0;border:1px solid #eef0f2;border-radius:16px;background:#fff;display:flex;flex-direction:column;overflow:hidden;'+(full?'':'height:690px'),
+      vpStyle:'position:relative;overflow:hidden;flex:1;height:'+(full?'auto':'594px')+';min-height:420px;cursor:'+(s.dragging?'grabbing':'grab')+';user-select:none;background-color:#f8fafc;background-image:radial-gradient(#dfe3e8 1px,transparent 1px);background-size:'+(20*z)+'px '+(20*z)+'px;background-position:'+pan.x+'px '+pan.y+'px',
+      layer:'position:absolute;left:0;top:0;width:1140px;height:720px;transform-origin:0 0;transform:translate('+pan.x+'px,'+pan.y+'px) scale('+z+')'};
+    // cases
+    const CS=[['CSE-2024-9201','ALT-2024-4501','PD','Public Domain','High','MF','Under review · Analyst','03 Dec 2024','—',1,'Public domain screening links the investor to RK Ventures sanctions coverage. Reviewing source of funds for the ₹25 L lumpsum of 12 Dec.'],
+      ['CSE-2024-8840','ALT-2024-4103','413','High Amount Redemption','High','MF','Under review · Checker','02 Dec 2024','—',1,'₹18 L redemption credited to a bank account added in Oct 2024. Awaiting investor clarification.'],
+      ['CSE-2024-7712','ALT-2024-3398','PEP','Politically Exposed Person','High','MF','Reported to FIU','12 Aug 2024','30 Sep 2024',0,'PEP status confirmed via World-Check. STR filed with FIU-IND.'],
+      ['CSE-2024-5120','ALT-2024-2051','WC','World-Check match','Medium','AIF','Closed · Watchlist','15 Apr 2024','20 May 2024',0,'Partial name match. Added to internal watchlist for 12 months.'],
+      ['CSE-2023-7901','ALT-2023-3091','413','High Amount Redemption','Medium','AIF','Closed · Not suspicious','04 Nov 2023','22 Nov 2023',0,'Redemption used for a property purchase; sale deed verified.'],
+      ['CSE-2023-4410','ALT-2023-1877','810','Watchlist','Low','MF','Closed · Exception','10 May 2023','02 Jun 2023',0,'Exception approved by the AML committee; known business inflow.']];
+    const CSf=CS.filter(c=>soOk(c[5])),actN=CSf.filter(c=>c[9]).length;
+    const cases=CSf.filter(c=>s.caseTab==='all'||(s.caseTab==='open')===!!c[9]).map(c=>{const op=!!s.caseOpen[c[0]];return {id:c[0],alt:c[1],code:c[2],desc:c[3],risk:c[4],sub:c[5],status:c[6],created:c[7],closed:c[8],
+      sstyle:'display:inline-block;font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;'+(c[9]?'background:#eef1fc;color:#4f6dd0':'background:#f5f5f5;color:#0a192f'),
+      rlabel:c[9]?'Analyst remark':'Case remark',remark:c[10],open:op,btn:op?'Hide':'View',toggle:()=>set({caseOpen:Object.assign({},s.caseOpen,{[c[0]]:!op})})};});
+    const caseTabs=[['all','All'],['open','Open'],['closed','Closed']].map(([k,l])=>({l,style:this.seg(s.caseTab===k),pick:()=>set({caseTab:k})}));
+    const OPT=[['close','Close — Not suspicious','No further action; investor profile updated'],['escalate','Escalate to Checker','Send for second-level review with findings'],['str','Recommend STR filing','Route to Principal Officer for FIU-IND reporting'],['info','Request more information','Seek clarification from investor or branch']];
+    const options=OPT.map(([k,l,d])=>{const on=s.choice===k;return {l,d,on,pick:()=>set({choice:k}),style:'display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:12px;background:'+(on?'#fff8f6':'#fff')+';border:1px solid '+(on?'#e77817':'#e5e8eb'),radio:'width:18px;height:18px;border-radius:50%;flex:none;margin-top:1px;border:'+(on?'5px solid #e77817':'2px solid #c9d0da')};});
+    return {so,hdr,caseTotal:CSf.length,activeAny:actN>0,activeText:actN+' active case'+(actN>1?'s':''),showActive:()=>set({caseTab:'open'}),subops,subTotal:fmtL(soT),subCount:SO.filter(o=>o[2]>0).length+' of '+SO.length,nav,navStyle,logoWrap,navOpen:open,navClosed:!open,navToggleLabel:open?'Collapse menu':'Expand menu',navChev:'transition:transform .2s;transform:rotate('+(open?0:180)+'deg)',toggleNav:()=>set({navCollapsed:open}),kpis,hdrFlags:['Minor Investor','PEP','Sanction','FATF'],
+      personal:[['Full Name','Rajesh Kumar Malhotra'],['Investor Type','Individual · Resident'],['Date of Birth','14 Mar 1976 (48 yrs)'],['Nationality','Indian'],['Occupation','Business Owner'],['Affiliation','Director of 4 companies'],['Annual Income','₹2.4 Cr – ₹5 Cr'],['Address','Dongri, Mumbai, MH 400009'],['Investor source','Distributor · HDFC Securities'],['First folio created','14 Mar 2016'],['First transaction','22 Mar 2016']],
+      nominee:[['Nominee','Preethi Malhotra','View'],['UBO Available','Yes','View'],['Guardian Details','NA',''],['POA Details','Yes','View']],
+      contact:[['Email','rkm@rkventures.com','+4 more'],['Alternate Email','rajesh.9379@gmail.com',''],['Mobile','+91 98200 12345','+6 more'],['Alternate No','+91 98765 43210','']],
+      kyc:[['KYC status','Updated'],['KYC updated on','18 Sep 2024'],['KYC declared on','12 Mar 2016'],['CKYC','Linked · 50012345678901'],['FATCA','Declared'],['Tax status','Individual · Resident'],['Annual income (KYC)','₹2.4 Cr – ₹5 Cr'],['Income declared on','18 Sep 2024']],
+      nft:[{field:'Address',date:'02 Nov 2024',old:'Andheri West, Mumbai 400058',new:'Dongri, Mumbai 400009'},{field:'Bank account',date:'14 Oct 2024',old:'—',new:'SBI ••••9087 added'},{field:'Mobile',date:'20 Aug 2024',old:'+91 98200 ••118',new:'+91 98200 ••345'}],
+      banks:[['HDFC Bank','XXXXXX4521 · Primary'],['ICICI Bank','XXXXXX7712'],['IDFC Bank','XXXXXX1234'],['SBI Bank','XXXXXX9087']],
+      docs:[['PAN Card','1.2 MB · 10 Jan 2024'],['Bank Statement (6M)','4.7 MB · 05 Dec 2024'],['Source of Funds','0.5 MB · 07 Dec 2024'],['KYC Form','0.8 MB · 12 Mar 2024']],
+      factors:[['High Risk Country Exposure',1],['High Value Customer',1],['Politically Exposed Person',1],['Frequent Large Transactions',1],['Multiple Account Activity',0],['Public Domain Alert',1]].map(([t,on])=>({t,dot:'width:7px;height:7px;border-radius:50%;flex:none;background:'+(on?'#b3261e':'#c9d0da')})),
+      riskOpen:s.riskOpen,riskBtn:s.riskOpen?'Hide risk calculation':'View risk calculation',toggleRisk:()=>set({riskOpen:!s.riskOpen}),riskPop:s.riskPop,riskPopToggle:()=>set({riskPop:!s.riskPop}),
+      riskCalc:[['PEP status','Weight 25%','+0.9'],['Country exposure','Weight 15%','+0.5'],['Transaction velocity','Weight 20%','+0.7'],['Public domain','Weight 15%','+0.5'],['Connected high-risk entities','Weight 15%','+0.4'],['Product risk (AIF/PMS)','Weight 10%','+0.2']],
+      months,periods,modes,tt,ivTabs,iv,folios,
+      schemes,noSchemes:schemes.length===0,query:s.query,onQuery:e=>set({query:e.target.value}),
+      nftCount:3,
+      ca,p,pop,sm,
+      cases,caseTabs,caseCount:cases.length,
+      modal:s.modal,openModal:()=>set({modal:true}),closeModal:()=>set({modal:false}),options,note:s.note,onNote:e=>set({note:e.target.value}),
+      cantSubmit:!s.choice,submitStyle:s.choice?'':'opacity:.45;cursor:not-allowed',
+      submit:()=>{if(!s.choice)return;set({modal:false,decision:OPT.find(o=>o[0]===s.choice)[1]});},
+      decided:!!s.decision,decisionText:s.decision?'Submitted: '+s.decision:'',barLabel:s.decision?'Decision recorded':'Case decision required'};
+  }
+}
+
+mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
