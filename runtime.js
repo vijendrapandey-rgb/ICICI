@@ -1,7 +1,7 @@
 /* Minimal runtime for the Nirikshan Investor 360 prototype.
    Renders the page template with the component's values and patches the DOM on every state change. */
 (function () {
-  var EVT = {onclick:'click',onmousedown:'mousedown',onmousemove:'mousemove',onmouseup:'mouseup',onmouseenter:'mouseenter',onmouseleave:'mouseleave',onchange:'change',oninput:'input',onfocus:'focus',onblur:'blur'};
+  var EVT = {onclick:'click',onmousedown:'mousedown',onmousemove:'mousemove',onmouseup:'mouseup',onmouseenter:'mouseenter',onmouseleave:'mouseleave',onchange:'change',oninput:'input',onfocus:'focus',onblur:'blur',onkeydown:'keydown'};
   var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
   var ONE = /^\{\{\s*([^}]*?)\s*\}\}$/;
   function lookup(expr, scopes) {
