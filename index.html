@@ -1980,14 +1980,14 @@ class Component extends DCLogic {
       const F=s.nsF||F0;
       const upd=k=>e=>set({nsF:Object.assign({},F,{[k]:e.target.value}),nsErr:null});
       const addAlt=()=>{const v=(s.nsAltQ||'').replace(/;/g,'').trim();if(v)set({nsF:Object.assign({},F,{alts:F.alts.concat([v])}),nsAltQ:''});};
-      const isInd=F.ent==='ind';
+      const isInd=F.ent!=='ent';
       const resetHits={nsSf:'all',nsSel:{},nsRm:null,nsAll:false,nsFt:null,nsFr:null,nsFs:null,nsDr:null,nsOut:{},nsRem:''};
 const rad=on=>'width:18px;height:18px;border-radius:50%;flex:none;box-sizing:border-box;'+(on?'border:6px solid #e77817;background:#fff':'border:1.5px solid #9aa7b8;background:#fff');
       const radL=on=>'display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;height:40px;font:inherit;font-size:14px;cursor:pointer;'+(on?'font-weight:700;color:#0a192f':'font-weight:500;color:#5c6e89');
       const form={isInd,isEnt:!isInd,f:F,err:s.nsErr||'',hasErr:!!s.nsErr,
-        ents:[['ind','Individual'],['ent','Entity']].map(x=>({l:x[1],on:F.ent===x[0],s:radL(F.ent===x[0]),dot:rad(F.ent===x[0]),go:()=>set({nsF:Object.assign({},F,{ent:x[0]})})})),
+        ents:[['ind','Individual'],['ent','Entity'],['u','Unspecified']].map(x=>({l:x[1],on:F.ent===x[0],s:radL(F.ent===x[0]),dot:rad(F.ent===x[0]),go:()=>set({nsF:Object.assign({},F,{ent:x[0]})})})),
         gens:[['m','Male'],['f','Female'],['u','Unspecified']].map(x=>({l:x[1],on:F.g===x[0],s:radL(F.g===x[0]),dot:rad(F.g===x[0]),go:()=>set({nsF:Object.assign({},F,{g:x[0]})})})),
-        nameL:isInd?'Full name':'Entity name',nameP:isInd?'e.g. Rajesh K. Malhotra':'e.g. Volga Trade Holdings LLC',
+        nameL:F.ent==='ent'?'Entity name':F.ent==='u'?'Name':'Full name',nameP:F.ent==='ent'?'e.g. Volga Trade Holdings LLC':F.ent==='u'?'Person or entity name':'e.g. Rajesh K. Malhotra',
         onName:upd('name'),onPan:upd('pan'),onD:upd('d'),onM:upd('m'),onY:upd('y'),onPob:upd('pob'),onCtry:upd('ctry'),onCit:upd('cit'),onUid:upd('uid'),onIdt:upd('idt'),onIss:upd('iss'),onIdn:upd('idn'),
         altQ:s.nsAltQ||'',onAltQ:e=>{const v=e.target.value;if(v.endsWith(';')){const t=v.slice(0,-1).trim();set(t?{nsF:Object.assign({},F,{alts:F.alts.concat([t])}),nsAltQ:''}:{nsAltQ:''});}else set({nsAltQ:v});},
         onAltKey:e=>{if(e.key==='Enter'){e.preventDefault();addAlt();}},
