@@ -2664,6 +2664,7 @@ const rad=on=>RD(on);
       const TL={name:'Name',city:'City',pin:'PIN code',pan:'PAN',folio:'Folio',case:'Case ID',mobile:'Mobile',email:'Email',gender:'Gender',year:'Birth year',age:'Age range'};
       const MAXC=5,YEAR=2026;
       const CITYN={};D.forEach(d=>{CITYN[d[4].toLowerCase()]=d[4];});CITYN.bangalore='Bengaluru';CITYN.bombay='Mumbai';CITYN.kolkata='Kolkata';CITYN.hyderabad='Hyderabad';CITYN['navi mumbai']='Navi Mumbai';
+      ['Agra','Ahmedabad','Ajmer','Aligarh','Allahabad','Prayagraj','Amravati','Amritsar','Anand','Aurangabad','Ayodhya','Bareilly','Belgaum','Bhagalpur','Bharuch','Bhavnagar','Bhilai','Bhopal','Bhubaneswar','Bikaner','Chandigarh','Chennai','Coimbatore','Cuttack','Darjeeling','Dehradun','Delhi','New Delhi','Dhanbad','Dharwad','Dwarka','Durgapur','Erode','Faridabad','Gandhinagar','Gangtok','Ghaziabad','Gorakhpur','Gurugram','Gurgaon','Guwahati','Gwalior','Haridwar','Howrah','Hubli','Imphal','Indore','Itanagar','Jabalpur','Jaipur','Jalandhar','Jammu','Jamnagar','Jamshedpur','Jhansi','Jodhpur','Junagadh','Kakinada','Kanpur','Karnal','Kochi','Kolhapur','Kollam','Kota','Kozhikode','Kurnool','Lucknow','Ludhiana','Madurai','Mangalore','Mathura','Meerut','Moradabad','Mysore','Mysuru','Nagpur','Nanded','Nashik','Nellore','Noida','Ooty','Panaji','Panipat','Patiala','Patna','Puducherry','Pune','Puri','Raipur','Rajkot','Ranchi','Rishikesh','Rourkela','Salem','Satara','Shillong','Shimla','Siliguri','Solapur','Srinagar','Surat','Thane','Thanjavur','Thiruvananthapuram','Thrissur','Tirupati','Tiruchirappalli','Udaipur','Ujjain','Vadodara','Varanasi','Vellore','Vijayawada','Visakhapatnam','Warangal'].forEach(c=>{const k=c.toLowerCase();if(!CITYN[k])CITYN[k]=c;});CITYN['bhubaneshwar']='Bhubaneswar';CITYN['trivandrum']='Thiruvananthapuram';CITYN['vizag']='Visakhapatnam';CITYN['baroda']='Vadodara';CITYN['calcutta']='Kolkata';CITYN['madras']='Chennai';CITYN['cochin']='Kochi';CITYN['poona']='Pune';CITYN['benaras']='Varanasi';CITYN['banaras']='Varanasi';CITYN['pondicherry']='Puducherry';  // city master (sample of the real list)
       const citiesFor=v=>{const o=[];const q=v.toLowerCase();Object.keys(CITYN).forEach(k=>{if(k.indexOf(q)===0&&o.indexOf(CITYN[k])<0)o.push(CITYN[k]);});return o;};
       const norm=v=>v.replace(/[-\s]/g,'').toUpperCase();
       const GEN={m:'Male',male:'Male',f:'Female',female:'Female'};
@@ -2676,7 +2677,7 @@ const rad=on=>RD(on);
           case 'pin':return num&&n===6&&/^[1-9]/.test(dg);                         // PIN code: 6 digits, never starts with 0
           case 'year':return num&&n===4&&+dg>=1900&&+dg<=YEAR;                     // birth year: 4 digits, 1900 to this year
           case 'name':return wd;
-          case 'city':return wd&&!GEN[L]&&L.replace(/\s/g,'').length>=3&&L.split(' ').length<=3; // any place name (Mathura, Dwarka…): names and cities share the same letters
+          case 'city':return wd&&(!!CITYN[L]||citiesFor(L).length>0);              // a city from the city master, or the start of one
           case 'gender':return wd&&!!GEN[L];
           case 'pan':if(!/^[A-Z]{1,5}$|^[A-Z]{5}\d{1,4}$|^[A-Z]{5}\d{4}[A-Z]$/.test(pc))return false;return pc.length<4||PAN4.indexOf(pc[3])>=0; // 4th letter is the holder type
           default:return true;}};
@@ -2701,7 +2702,7 @@ const rad=on=>RD(on);
           const c=['name'];if(CITYN[L])c.unshift('city');else if(citiesFor(L).length&&L.indexOf(' ')<0)c.push('city');
           if(/^[a-z]{5}$/.test(L))c.push('pan');return {c};}
         return {c:[],bad:'“'+t+'” mixes letters, digits or symbols in a way no detail uses.'};};
-      const classify=raw=>{const r=classify0(raw),c=(r.c||[]).filter(x=>OK(x,raw));if(c.indexOf('name')>=0&&c.indexOf('city')<0&&OK('city',raw))c.splice(c.indexOf('name')+1,0,'city');const o=Object.assign({},r,{c});if(r.hint&&c[0]!==(r.c||[])[0])delete o.hint;return o;};
+      const classify=raw=>{const r=classify0(raw),c=(r.c||[]).filter(x=>OK(x,raw));const o=Object.assign({},r,{c});if(r.hint&&c[0]!==(r.c||[])[0])delete o.hint;return o;};
       const fmt=(type,t)=>{const v=t.trim();if(type==='pan'||type==='case')return v.toUpperCase();if(type==='city'){const cs=citiesFor(v.replace(/[.'-]/g,''));return cs.length===1?cs[0]:v;}
         if(type==='gender')return GEN[v.toLowerCase()]||v;if(type==='age')return v.replace(/\s/g,'').replace('-','–');return v.replace(/\s+/g,' ');};
       const ALTS=v=>{const k=classify(v).c,t=v.trim(),dg=t.replace(/\s/g,'');const all=/^\d+$/.test(dg)?['folio','mobile','pin','year']:/^[A-Za-z][A-Za-z .'-]*$/.test(t)?['name','city','gender','pan']:[];
