@@ -2676,7 +2676,7 @@ const rad=on=>RD(on);
           case 'pin':return num&&n===6&&/^[1-9]/.test(dg);                         // PIN code: 6 digits, never starts with 0
           case 'year':return num&&n===4&&+dg>=1900&&+dg<=YEAR;                     // birth year: 4 digits, 1900 to this year
           case 'name':return wd;
-          case 'city':return wd&&(!!CITYN[L]||citiesFor(L).length>0);              // only a known city or the start of one
+          case 'city':return wd&&!GEN[L]&&L.replace(/\s/g,'').length>=3&&L.split(' ').length<=3; // any place name (Mathura, Dwarka…): names and cities share the same letters
           case 'gender':return wd&&!!GEN[L];
           case 'pan':if(!/^[A-Z]{1,5}$|^[A-Z]{5}\d{1,4}$|^[A-Z]{5}\d{4}[A-Z]$/.test(pc))return false;return pc.length<4||PAN4.indexOf(pc[3])>=0; // 4th letter is the holder type
           default:return true;}};
@@ -2701,7 +2701,7 @@ const rad=on=>RD(on);
           const c=['name'];if(CITYN[L])c.unshift('city');else if(citiesFor(L).length&&L.indexOf(' ')<0)c.push('city');
           if(/^[a-z]{5}$/.test(L))c.push('pan');return {c};}
         return {c:[],bad:'“'+t+'” mixes letters, digits or symbols in a way no detail uses.'};};
-      const classify=raw=>{const r=classify0(raw),c=(r.c||[]).filter(x=>OK(x,raw)),o=Object.assign({},r,{c});if(r.hint&&c[0]!==(r.c||[])[0])delete o.hint;return o;};
+      const classify=raw=>{const r=classify0(raw),c=(r.c||[]).filter(x=>OK(x,raw));if(c.indexOf('name')>=0&&c.indexOf('city')<0&&OK('city',raw))c.splice(c.indexOf('name')+1,0,'city');const o=Object.assign({},r,{c});if(r.hint&&c[0]!==(r.c||[])[0])delete o.hint;return o;};
       const fmt=(type,t)=>{const v=t.trim();if(type==='pan'||type==='case')return v.toUpperCase();if(type==='city'){const cs=citiesFor(v.replace(/[.'-]/g,''));return cs.length===1?cs[0]:v;}
         if(type==='gender')return GEN[v.toLowerCase()]||v;if(type==='age')return v.replace(/\s/g,'').replace('-','–');return v.replace(/\s+/g,' ');};
       const ALTS=v=>{const k=classify(v).c,t=v.trim(),dg=t.replace(/\s/g,'');const all=/^\d+$/.test(dg)?['folio','mobile','pin','year']:/^[A-Za-z][A-Za-z .'-]*$/.test(t)?['name','city','gender','pan']:[];
