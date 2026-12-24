@@ -1,0 +1,14 @@
+/* Investor 360 · styles copied from the Nirikshan prototype.
+   Shared classes (card, tbl, btn, seg…) live in src/shared/styles/base.css. This file holds what only Investor 360 uses.
+   Font: Mulish 400–900 (Google Fonts). Primary text #0a192f, secondary #5c6e89. */
+
+.i360 { background: #f8f8f8; min-height: 100vh; }
+
+.i360-body { padding: 24px 40px 48px; display: flex; flex-direction: column; gap: 24px; width: 100%; min-width: 0; }
+
+/* relationship network */
+.i360 .edge { position: absolute; height: 0; transform-origin: 0 0; transition: opacity .2s; }
+.i360 .node { position: absolute; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #0a192f; padding: 0; transition: box-shadow .15s, opacity .2s; }
+.i360 .nl { position: absolute; width: 140px; text-align: center; font-size: 12px; line-height: 1.3; pointer-events: none; transition: opacity .2s; }
+
+@keyframes i360Fade { from { opacity: 0 } to { opacity: 1 } }

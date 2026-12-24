@@ -7,3 +7,13 @@ This is a clickable prototype of the Investor 360 screen for Nirikshan, ICICI Pr
 - `assets/` holds the Nirikshan logo.
 
 Open `index.html` in a browser, or serve the folder with GitHub Pages.
+
+## nirikshan-web — Vite + React + TypeScript
+
+`nirikshan-web/` is the production-style front end ported from this prototype: Investor 360, Global Search, Name Screening and Reports, each under `src/features`. All mock data in it is masked (see `nirikshan-web/SANITIZATION.md`). Changes are listed in `nirikshan-web/CHANGELOG.md`.
+
+```bash
+cd nirikshan-web
+npm install
+npm run dev
+```
