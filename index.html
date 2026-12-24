@@ -391,7 +391,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 <button class="lnk" style="margin-bottom:10px" onClick="{{iv.clearDates}}">Clear Dates</button>
 <div style="flex:1"></div><button class="btn">Export</button>
 </div>
-<div style="overflow-x:auto;border:1px solid #eef0f2;border-radius:12px"><table class="tbl"><thead><tr><th>Date · Txn ID</th><th>Type</th><th>Scheme · Folio</th><th>Broker · Mode</th><th style="text-align:right">Units</th><th style="text-align:right">Amount</th></tr></thead><tbody>
+<div style="overflow-x:auto;border:1px solid #eef0f2;border-radius:12px"><table class="tbl"><thead><tr><th>Date · Txn ID</th><th>Transaction Type</th><th>Scheme · Folio</th><th>Broker · Mode</th><th style="text-align:right">Units</th><th style="text-align:right">Amount</th></tr></thead><tbody>
 <template data-sc="for" list="{{iv.txns}}" as="t" hint-placeholder-count="8"><tr><td style="white-space:nowrap">{{t.date}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">{{t.id}}</div></td><td><span class="tag">{{t.type}}</span></td><td>{{t.scheme}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">Folio {{t.folio}}</div></td><td>{{t.broker}}<div style="font-size:12px;color:#5c6e89;font-weight:600;margin-top:2px">{{t.mode}}</div></td><td style="text-align:right">{{t.units}}</td><td style="{{t.astyle}}">{{t.amt}}</td></tr></template>
 </tbody></table>
 <template data-sc="if" value="{{iv.noTx}}" hint-placeholder-val="{{ false }}"><div style="padding:24px;text-align:center;color:#5c6e89;font-size:14px;font-weight:600">No transactions in this date range.</div></template></div>
