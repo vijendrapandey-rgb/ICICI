@@ -2667,8 +2667,21 @@ const rad=on=>RD(on);
       const citiesFor=v=>{const o=[];const q=v.toLowerCase();Object.keys(CITYN).forEach(k=>{if(k.indexOf(q)===0&&o.indexOf(CITYN[k])<0)o.push(CITYN[k]);});return o;};
       const norm=v=>v.replace(/[-\s]/g,'').toUpperCase();
       const GEN={m:'Male',male:'Male',f:'Female',female:'Female'};
+      // ---- 0. absolute rules: a value can only be a type its format allows
+      const PAN4='PCHFATBLJG';
+      const OK=(ty,raw)=>{const t=raw.trim(),dg=t.replace(/\s/g,''),n=dg.length,num=/^\d+$/.test(dg),wd=/^[A-Za-z][A-Za-z .'-]*$/.test(t),L=t.toLowerCase().replace(/[.'-]/g,'').replace(/\s+/g,' '),pc=t.toUpperCase().replace(/\s/g,'');
+        switch(ty){
+          case 'folio':return num&&n>=4&&n<=10;                                   // any length up to 10; 4+ so it never matches the wrong investor
+          case 'mobile':return num&&n===10&&/^[6-9]/.test(dg);                     // Indian mobile: 10 digits starting 6-9
+          case 'pin':return num&&n===6&&/^[1-9]/.test(dg);                         // PIN code: 6 digits, never starts with 0
+          case 'year':return num&&n===4&&+dg>=1900&&+dg<=YEAR;                     // birth year: 4 digits, 1900 to this year
+          case 'name':return wd;
+          case 'city':return wd&&(!!CITYN[L]||citiesFor(L).length>0);              // only a known city or the start of one
+          case 'gender':return wd&&!!GEN[L];
+          case 'pan':if(!/^[A-Z]{1,5}$|^[A-Z]{5}\d{1,4}$|^[A-Z]{5}\d{4}[A-Z]$/.test(pc))return false;return pc.length<4||PAN4.indexOf(pc[3])>=0; // 4th letter is the holder type
+          default:return true;}};
       // ---- 1. what a typed term could be. Formats are recognised; anything else with letters defaults to Name.
-      const classify=raw=>{const t=raw.trim(),u=t.toUpperCase(),dg=t.replace(/\s/g,'');
+      const classify0=raw=>{const t=raw.trim(),u=t.toUpperCase(),dg=t.replace(/\s/g,'');
         if(!t)return {c:[]};
         if(/^[A-Z]{5}\d{4}[A-Z]$/.test(u))return {c:['pan'],full:true,hint:u[3]==='P'?'4th letter P: an individual':'4th letter '+u[3]+': a non-individual (company, trust, firm…)'};
         if(/^[A-Z]{5}\d{1,3}$/.test(u))return {c:['pan'],wait:'Keep typing the PAN: 5 letters, 4 digits, 1 letter.'};
@@ -2688,11 +2701,11 @@ const rad=on=>RD(on);
           const c=['name'];if(CITYN[L])c.unshift('city');else if(citiesFor(L).length&&L.indexOf(' ')<0)c.push('city');
           if(/^[a-z]{5}$/.test(L))c.push('pan');return {c};}
         return {c:[],bad:'“'+t+'” mixes letters, digits or symbols in a way no detail uses.'};};
+      const classify=raw=>{const r=classify0(raw),c=(r.c||[]).filter(x=>OK(x,raw)),o=Object.assign({},r,{c});if(r.hint&&c[0]!==(r.c||[])[0])delete o.hint;return o;};
       const fmt=(type,t)=>{const v=t.trim();if(type==='pan'||type==='case')return v.toUpperCase();if(type==='city'){const cs=citiesFor(v.replace(/[.'-]/g,''));return cs.length===1?cs[0]:v;}
         if(type==='gender')return GEN[v.toLowerCase()]||v;if(type==='age')return v.replace(/\s/g,'').replace('-','–');return v.replace(/\s+/g,' ');};
-      const ALTS=v=>{const k=classify(v).c,t=v.trim(),dg=t.replace(/\s/g,'');let all=[];
-        if(/^\d+$/.test(dg))all=['folio','mobile','pin','year'];else if(/^[A-Za-z][A-Za-z .'-]*$/.test(t))all=['name','city','gender','pan'];
-        return k.concat(all.filter(x=>k.indexOf(x)<0));};
+      const ALTS=v=>{const k=classify(v).c,t=v.trim(),dg=t.replace(/\s/g,'');const all=/^\d+$/.test(dg)?['folio','mobile','pin','year']:/^[A-Za-z][A-Za-z .'-]*$/.test(t)?['name','city','gender','pan']:[];
+        return k.concat(all.filter(x=>k.indexOf(x)<0&&OK(x,v)));};
       const UNIQ=c=>((c.type==='pan'||c.type==='case')&&classify(c.t).full)||(c.type==='folio'&&c.t.replace(/\s/g,'').length===10);
       // ---- 2. match one chip against one investor
       const m=(d,c)=>{const v=c.t.trim(),lv=v.toLowerCase(),dg=v.replace(/\s/g,''),ex=EX[d[1]]||[];switch(c.type){
