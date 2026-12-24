@@ -164,7 +164,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 </div>
 <div style="display:flex;align-items:center;gap:16px;border-top:1px solid #e5e8eb;padding-top:12px">
 <svg width="120" height="84" viewBox="0 0 120 84" aria-hidden="true" style="flex:none"><rect x="4" y="22" width="104" height="30" rx="10" fill="#fff" stroke="#e5e8eb" stroke-width="1.5"></rect><circle cx="18" cy="36" r="5" fill="none" stroke="#5c6e89" stroke-width="2"></circle><path d="m22 40 3.5 3.5" stroke="#5c6e89" stroke-width="2" stroke-linecap="round"></path><rect x="31" y="29" width="32" height="15" rx="5" fill="#fff4ea" stroke="#f9d3b0"></rect><rect x="36" y="35" width="22" height="4" rx="2" fill="#dc6009"></rect><rect x="67" y="29" width="34" height="15" rx="5" fill="#fff4ea" stroke="#f9d3b0"></rect><rect x="72" y="35" width="24" height="4" rx="2" fill="#dc6009"></rect><rect x="10" y="58" width="96" height="22" rx="8" fill="#fff" stroke="#e5e8eb" stroke-width="1.5"></rect><circle cx="22" cy="69" r="6" fill="#eef0f2"></circle><rect x="33" y="64" width="46" height="5" rx="2.5" fill="#0a192f" opacity=".75"></rect><rect x="33" y="72" width="30" height="4" rx="2" fill="#c9d0da"></rect><circle cx="104" cy="16" r="11" fill="#e77817"></circle><path d="M99 16l3.5 3.5 6-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<div style="font-size:13px;color:#5c6e89;font-weight:600;line-height:1.55">Type a detail and press <b style="color:#0a192f">Enter</b> to add it, e.g. <b style="color:#0a192f">rajesh ↵ mumbai ↵</b>. Each detail becomes a chip; fix its type there if we guessed wrong. Then confirm to search. Up to 5 details. A full PAN, CKYC, folio or case ID searches straight away.</div>
+<div style="font-size:13px;color:#5c6e89;font-weight:600;line-height:1.55">Type a detail and press <b style="color:#0a192f">Enter</b> to add it, e.g. <b style="color:#0a192f">rajesh ↵ mumbai ↵</b>. Each detail becomes a chip; fix its type there if we guessed wrong. Then confirm to search. Up to 5 details. A full PAN, folio or case ID searches straight away.</div>
 </div>
 </section>
 </template>
@@ -421,6 +421,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 </div>
 </template>
 <template data-sc="if" value="{{noSchemes}}" hint-placeholder-val="{{ false }}"><div style="padding:24px;text-align:center;color:#5c6e89;font-size:14px;font-weight:600">No schemes match “{{query}}”</div></template>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="font-size:14px;color:#5c6e89;font-weight:600">{{spg.showing}}</span><template data-sc="if" value="{{spg.multi}}" hint-placeholder-val="{{ true }}"><nav aria-label="Scheme pages" style="display:flex;align-items:center;gap:8px"><button onClick="{{spg.prev}}" aria-label="Previous page" style="min-width:32px;height:32px;border-radius:8px;border:1px solid #e5e8eb;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#0a192f;cursor:pointer;{{spg.prevS}}">‹</button><template data-sc="for" list="{{spg.pages}}" as="g" hint-placeholder-count="3"><button onClick="{{g.go}}" aria-current="{{g.cur}}" style="{{g.s}}">{{g.l}}</button></template><button onClick="{{spg.next}}" aria-label="Next page" style="min-width:32px;height:32px;border-radius:8px;border:1px solid #e5e8eb;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#0a192f;cursor:pointer;{{spg.nextS}}">›</button></nav></template></div>
 </template>
 
 <template data-sc="if" value="{{iv.isFolio}}" hint-placeholder-val="{{ false }}">
@@ -456,6 +457,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 </template>
 </div>
 </template>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span style="font-size:14px;color:#5c6e89;font-weight:600">{{fpg.showing}}</span><template data-sc="if" value="{{fpg.multi}}" hint-placeholder-val="{{ true }}"><nav aria-label="Folio pages" style="display:flex;align-items:center;gap:8px"><button onClick="{{fpg.prev}}" aria-label="Previous page" style="min-width:32px;height:32px;border-radius:8px;border:1px solid #e5e8eb;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#0a192f;cursor:pointer;{{fpg.prevS}}">‹</button><template data-sc="for" list="{{fpg.pages}}" as="g" hint-placeholder-count="3"><button onClick="{{g.go}}" aria-current="{{g.cur}}" style="{{g.s}}">{{g.l}}</button></template><button onClick="{{fpg.next}}" aria-label="Next page" style="min-width:32px;height:32px;border-radius:8px;border:1px solid #e5e8eb;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#0a192f;cursor:pointer;{{fpg.nextS}}">›</button></nav></template></div>
 </template>
 </div>
 
@@ -2659,7 +2661,7 @@ const rad=on=>RD(on);
         HJKPP3321Q:['19 Mar 2008','380015','Verified','05 Feb 2026',0,[],0],JKLPM8812S:['30 Jun 2015','400026','Expired','12 Jun 2023',0,[],0],ABQPM6610P:['12 Apr 2009','400050','Verified','14 Mar 2025',0,[],0],
         AAKCR4471M:['17 Feb 2012','400021','Verified','28 Oct 2025',0,['Sanction','Negative News'],1],KLMPM4410T:['01 Nov 2017','400061','Verified','09 Dec 2025',0,[],0],LMNPH2201U:['22 Jul 2010','400076','Verified','18 Apr 2025',0,['PEP','LEA'],2],
         BXZPM7710A:['11 Jun 2021','400050','Verified','11 Jun 2021',1,[],0]};
-      const TL={name:'Name',city:'City',pin:'PIN code',pan:'PAN',ckyc:'CKYC',folio:'Folio',case:'Case ID',mobile:'Mobile',email:'Email',gender:'Gender',year:'Birth year',age:'Age range'};
+      const TL={name:'Name',city:'City',pin:'PIN code',pan:'PAN',folio:'Folio',case:'Case ID',mobile:'Mobile',email:'Email',gender:'Gender',year:'Birth year',age:'Age range'};
       const MAXC=5,YEAR=2026;
       const CITYN={};D.forEach(d=>{CITYN[d[4].toLowerCase()]=d[4];});CITYN.bangalore='Bengaluru';CITYN.bombay='Mumbai';CITYN.kolkata='Kolkata';CITYN.hyderabad='Hyderabad';CITYN['navi mumbai']='Navi Mumbai';
       const citiesFor=v=>{const o=[];const q=v.toLowerCase();Object.keys(CITYN).forEach(k=>{if(k.indexOf(q)===0&&o.indexOf(CITYN[k])<0)o.push(CITYN[k]);});return o;};
@@ -2674,14 +2676,12 @@ const rad=on=>RD(on);
         if(t.indexOf('@')>=0)return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(t)?{c:['email']}:{c:['email'],wait:'Keep typing the email address.'};
         if(/^\d{2}\s*-\s*\d{2}$/.test(t)){const a=t.split('-').map(x=>+x.trim());return a[0]<a[1]?{c:['age']}:{c:[],bad:'Write the age range low to high, e.g. 50-60.'};}
         if(/^\d+$/.test(dg)){const n=dg.length;
-          if(n>14)return {c:[],bad:'“'+t+'” is longer than any number we search. CKYC has 14 digits, folio and mobile have 10, PIN has 6.'};
-          if(n===14)return {c:['ckyc'],full:true};
-          if(n>10)return {c:['ckyc'],wait:'Keep typing the CKYC number. It has 14 digits; '+n+' typed so far.'};
+          if(n>10)return {c:[],bad:'“'+t+'” is longer than any number we search. Folio and mobile have 10 digits, PIN has 6.'};
           if(n===10)return {c:/^[6-9]/.test(dg)?['mobile','folio']:['folio','mobile'],full:true};
           if(n===6)return {c:['pin','folio'],hint:'6 digits: usually a PIN code'};
           if(n===4&&/^(19|20)/.test(dg))return {c:['year','folio']};
           if(n<4)return {c:[],wait:'Keep typing. Numbers need at least 4 digits, so a short number never matches the wrong investor.'};
-          return {c:['folio','ckyc']};}
+          return {c:['folio']};}
         if(/^[A-Za-z][A-Za-z .'-]*$/.test(t)){const L=t.toLowerCase().replace(/[.'-]/g,'').replace(/\s+/g,' ');
           if(GEN[L])return {c:['gender','name']};
           if(L.replace(/\s/g,'').length<3)return {c:['name'],wait:'Type at least 3 letters. Shorter fragments match thousands of investors.'};
@@ -2690,7 +2690,10 @@ const rad=on=>RD(on);
         return {c:[],bad:'“'+t+'” mixes letters, digits or symbols in a way no detail uses.'};};
       const fmt=(type,t)=>{const v=t.trim();if(type==='pan'||type==='case')return v.toUpperCase();if(type==='city'){const cs=citiesFor(v.replace(/[.'-]/g,''));return cs.length===1?cs[0]:v;}
         if(type==='gender')return GEN[v.toLowerCase()]||v;if(type==='age')return v.replace(/\s/g,'').replace('-','–');return v.replace(/\s+/g,' ');};
-      const UNIQ=c=>((c.type==='pan'||c.type==='ckyc'||c.type==='case')&&classify(c.t).full)||(c.type==='folio'&&c.t.replace(/\s/g,'').length===10);
+      const ALTS=v=>{const k=classify(v).c,t=v.trim(),dg=t.replace(/\s/g,'');let all=[];
+        if(/^\d+$/.test(dg))all=['folio','mobile','pin','year'];else if(/^[A-Za-z][A-Za-z .'-]*$/.test(t))all=['name','city','gender','pan'];
+        return k.concat(all.filter(x=>k.indexOf(x)<0));};
+      const UNIQ=c=>((c.type==='pan'||c.type==='case')&&classify(c.t).full)||(c.type==='folio'&&c.t.replace(/\s/g,'').length===10);
       // ---- 2. match one chip against one investor
       const m=(d,c)=>{const v=c.t.trim(),lv=v.toLowerCase(),dg=v.replace(/\s/g,''),ex=EX[d[1]]||[];switch(c.type){
         case 'name':{const ws=d[0].toLowerCase().split(' ');return lv.replace(/[.]/g,'').split(/\s+/).every(w=>ws.some(x=>x.indexOf(w)===0));}
@@ -2728,7 +2731,7 @@ const rad=on=>RD(on);
       let st,msg=null,res=[],reasons=[];
       if(qt)st='typing';
       else if(!C.length)st='empty';
-      else if(needsAnchor(C)){st='msg';msg=info('Add a name or an ID',C.map(c=>TL[c.type]).join(' and ')+' on '+(C.length>1?'their':'its')+' own would list thousands of investors. Add a name, PAN, folio, CKYC, mobile or email, e.g. a name plus age range 50-60.');}
+      else if(needsAnchor(C)){st='msg';msg=info('Add a name or an ID',C.map(c=>TL[c.type]).join(' and ')+' on '+(C.length>1?'their':'its')+' own would list thousands of investors. Add a name, PAN, folio, mobile or email, e.g. a name plus age range 50-60.');}
       else if(!ran)st='confirm';
       else if(s.gload)st='loading';
       else{res=run(C);
@@ -2736,7 +2739,7 @@ const rad=on=>RD(on);
         else{st='none';
           if(C.length>1)C.forEach((c,i)=>{const rest=C.filter((_,j)=>j!==i),n=needsAnchor(rest)?0:run(rest).length;
             if(n)reasons.push({t:'Without '+TL[c.type]+' “'+fmt(c.type,c.t)+'”: '+n+' match'+(n>1?'es':''),act:'Remove it',go:()=>doRun(rest)});});
-          C.forEach((c,i)=>{classify(c.t).c.filter(x=>x!==c.type).forEach(x=>{const alt=C.map((y,j)=>j===i?{t:y.t,type:x}:y);if(needsAnchor(alt))return;const n=run(alt).length;
+          C.forEach((c,i)=>{ALTS(c.t).filter(x=>x!==c.type).forEach(x=>{const alt=C.map((y,j)=>j===i?{t:y.t,type:x}:y);if(needsAnchor(alt))return;const n=run(alt).length;
             if(n)reasons.push({t:'“'+c.t+'” as '+TL[x]+' instead of '+TL[c.type]+': '+n+' match'+(n>1?'es':''),act:'Search as '+TL[x],go:()=>doRun(alt)});});});
           const u=C.find(UNIQ);
           msg=warn('No investor matches all '+(C.length>1?C.length+' details':'of this'),reasons.length?'One of the details is removing every match. Here is what each change would find:':u?'Check the '+TL[u.type]+'. Exact IDs give a direct match when they are right.':'Check the spelling, or change a detail’s type on its chip.');}}
@@ -2767,7 +2770,7 @@ const rad=on=>RD(on);
           {t:d[12]==='Individual'?'Born '+d[3].slice(-4)+' · '+(YEAR-(+d[3].slice(-4)))+' yrs':'Incorporated '+d[3].slice(-4),s:H('year')||H('age')?em:''},
           {t:d[4]+', '+d[5]+' '+ex[1],s:H('city')||H('pin')?em:''},
           {t:fo?'Folio '+d[7].find(f=>f.indexOf(fo.t.replace(/\s/g,''))===0):d[7].length+' folio'+(d[7].length>1?'s':''),s:fo?em:''}];
-        if(H('gender'))meta.push({t:d[13],s:em});if(H('mobile'))meta.push({t:'Mobile '+d[14],s:em});if(H('email'))meta.push({t:d[15],s:em});if(H('ckyc'))meta.push({t:'CKYC '+d[2],s:em});
+        if(H('gender'))meta.push({t:d[13],s:em});if(H('mobile'))meta.push({t:'Mobile '+d[14],s:em});if(H('email'))meta.push({t:d[15],s:em});
         const caseId=cs?d[11].find(c=>norm(c).indexOf(norm(cs.t))===0):null,wd=d[0].split(' ');
         const tmN=d[11].length,psN=ex[6],pk='display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;';
         const kycS=ex[2]==='Verified'?'#1e7a4c':ex[2]==='Expired'?'#b3261e':'#dc6009';
@@ -2794,7 +2797,7 @@ const rad=on=>RD(on);
       const narrow=Object.keys(cityN).sort((a,b)=>cityN[b]-cityN[a]).slice(0,3).map(c=>({l:'City '+c,go:()=>{set({gchips:C.concat([{t:c,type:'city'}]),gi:0});focusBox();}}));
       // ---- 6. chips
       const CH='display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#0a192f;border-radius:8px;padding:4px 6px 4px 10px;background:#fff4ea;border:1px solid #f9d3b0';
-      const chipVals=C.map((c,i)=>{const id='ch'+i,opn=s.gmenu===id,alts=classify(c.t).c,can=alts.length>1;
+      const chipVals=C.map((c,i)=>{const id='ch'+i,opn=s.gmenu===id,alts=ALTS(c.t),can=alts.length>1;
         return {v:fmt(c.type,c.t),label:TL[c.type],style:CH,labS:'font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#dc6009',
           can,open:opn,toggle:()=>set({gmenu:opn?null:id}),btnLabel:'Change type of “'+c.t+'” (now '+TL[c.type]+')',caret:'transition:transform .15s;transform:rotate('+(opn?180:0)+'deg)',
           rm:()=>removeChip(i),rmLabel:'Remove '+TL[c.type]+' '+c.t,
@@ -2837,7 +2840,7 @@ const rad=on=>RD(on);
         confirmT,run:()=>doRun(C),stale:!!s.gran&&!ran,
         reasons,hasReasons:reasons.length>0,
         recent,hasRecent:recent.length>0,noRecent:!recent.length,clearRecent:()=>set({grecent:[]}),
-        howto:[Object.assign({t:'PAN',d:'10 characters, e.g. ABCPQ7823R'},tag('Direct',1)),Object.assign({t:'CKYC number',d:'14 digits'},tag('Direct',1)),
+        howto:[Object.assign({t:'PAN',d:'10 characters, e.g. ABCPQ7823R'},tag('Direct',1)),
           Object.assign({t:'Case ID',d:'e.g. CSE-2024-9201'},tag('Direct',1)),Object.assign({t:'Folio number',d:'10 digits'},tag('Direct',1)),
           Object.assign({t:'Mobile · Email',d:'10-digit mobile or full email'},tag('Exact',0)),Object.assign({t:'Name',d:'3+ letters. Add another detail to narrow'},tag('List',0)),
           Object.assign({t:'City · PIN code',d:'Use with a name, e.g. rajesh + mumbai'},tag('Narrow',0)),Object.assign({t:'Gender · Birth year · Age range',d:'e.g. male, 1976, 50-60'},tag('Narrow',0))],
@@ -2876,6 +2879,10 @@ const rad=on=>RD(on);
      else{gs.wrapS='position:relative;flex:none;margin-left:auto';
        gs.boxS='display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;padding:0;background:#f5f6fa;border:1px solid transparent;cursor:pointer;position:relative';
        gs.inS=inB+';position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';gs.hasQ=false;gs.showKbd=false;gs.lblT='Search';}}
+    const ivPg=(L,key,unit)=>{const PS=10,n=L.length,pc=Math.max(1,Math.ceil(n/PS)),cp=Math.min(Math.max(1,s[key]||1),pc),go=p=>set({[key]:Math.min(Math.max(1,p),pc)}),w=[];for(let x=Math.max(1,cp-2);x<=Math.min(pc,cp+2);x++)w.push(x);
+      return {rows:L.slice((cp-1)*PS,cp*PS),multi:pc>1,showing:n?'Showing '+((cp-1)*PS+1)+'–'+Math.min(n,cp*PS)+' of '+n+' '+unit:'',prev:()=>go(cp-1),next:()=>go(cp+1),prevS:'opacity:'+(cp>1?1:.4),nextS:'opacity:'+(cp<pc?1:.4),
+        pages:w.map(x=>({l:String(x),cur:x===cp?'page':'false',go:()=>go(x),s:'min-width:32px;height:32px;border-radius:8px;border:1px solid '+(x===cp?'#e77817':'#e5e8eb')+';background:'+(x===cp?'#fff4ea':'#fff')+';font:inherit;font-size:14px;font-weight:'+(x===cp?800:600)+';color:'+(x===cp?'#dc6009':'#0a192f')+';cursor:pointer'}))};};
+    const sPg=ivPg(schemes,'sP','schemes'),fPg=ivPg(folios,'fP','folios');
     return {nsc,ap,gs,rep,dr:rep.dr,pg,so,hdr,hl,caseTotal:CSf.length,activeAny:actN>0,activeText:actN+' Active Case'+(actN>1?'s':''),showActive:()=>set({caseTab:'open'}),subops,subTotal:fmtL(soT),subCount:SO.filter(o=>o[2]>0).length+' of '+SO.length,nav,navStyle,logoWrap,navOpen:open,navClosed:!open,navPhone:phone,mnavOpen:phone&&!!s.mnav,mnavExp:s.mnav?'true':'false',openMnav:()=>{set({mnav:true,umenu:false});setTimeout(()=>{const b=document.getElementById('mnavClose');if(b)b.focus();},60);},closeMnav:()=>{set({mnav:false});setTimeout(()=>{const b=document.getElementById('mnavOpen');if(b)b.focus();},60);},navToggleLabel:open?'Collapse Side Panel':'Expand Side Panel',navCtlStyle:phone?'display:none':'margin-top:auto;flex:none;position:sticky;bottom:0;z-index:1;box-shadow:0 -20px 0 #fff,0 20px 0 #fff;display:flex;align-items:center;justify-content:'+(open?'flex-start':'center')+';gap:8px;width:100%;min-height:48px;box-sizing:border-box;padding:0 '+(open?'13px':'0')+';border:0;border-radius:10px;background:#f9f9f9;color:#dc6009;font-family:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer',navChev:'transition:transform .2s;transform:rotate('+(open?0:180)+'deg)',toggleNav:()=>set({navCollapsed:open}),kpis,hdrFlags:['Minor Investor','PEP','Sanction','FATF'],
       personal:[['Full Name','Rajesh Kumar Malhotra'],['Investor Type','Individual · Resident'],['Date of Birth','14 Mar 1976 (48 yrs)'],['Nationality','Indian'],['Occupation','Business Owner'],['Affiliation','Director of 4 companies'],['Annual Income','₹2.4 Cr – ₹5 Cr'],['Address','Dongri, Mumbai, MH 400009'],['Investor source','Distributor · HDFC Securities'],['First folio created','14 Mar 2016'],['First transaction','22 Mar 2016']],
       nominee:[['Nominee','Preethi Malhotra','View'],['UBO Available','Yes','View'],['Guardian Details','NA',''],['POA Details','Yes','View']],
@@ -2887,8 +2894,8 @@ const rad=on=>RD(on);
       factors:[['High Risk Country Exposure',1],['High Value Customer',1],['Politically Exposed Person',1],['Frequent Large Transactions',1],['Multiple Account Activity',0],['Public Domain Alert',1]].map(([t,on])=>({t,dot:'width:7px;height:7px;border-radius:50%;flex:none;background:'+(on?'#b3261e':'#c9d0da')})),
       riskOpen:s.riskOpen,riskBtn:s.riskOpen?'Hide Risk Calculation':'View Risk Calculation',toggleRisk:()=>set({riskOpen:!s.riskOpen}),riskPop:s.riskPop,riskPopToggle:()=>set({riskPop:!s.riskPop}),
       riskCalc:[['PEP status','Weight 25%','+0.9'],['Country Exposure','Weight 15%','+0.5'],['Transaction Velocity','Weight 20%','+0.7'],['Public Domain','Weight 15%','+0.5'],['Connected high-risk entities','Weight 15%','+0.4'],['Product Risk (AIF/PMS)','Weight 10%','+0.2']],
-      months,g1ticks,periods,modes,g2,chart,views,bySub,byType:!bySub,subLegend,tt,ivTabs,iv,folios,
-      schemes,noSchemes:schemes.length===0,query:s.query,onQuery:e=>set({query:e.target.value}),
+      months,g1ticks,periods,modes,g2,chart,views,bySub,byType:!bySub,subLegend,tt,ivTabs,iv,folios:fPg.rows,fpg:fPg,spg:sPg,
+      schemes:sPg.rows,noSchemes:schemes.length===0,query:s.query,onQuery:e=>set({query:e.target.value,sP:1}),
       nftCount:3,
       ca,p,pop,sm,
       cases,caseTabs,caseCount:cases.length,
