@@ -195,7 +195,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 </div></div></template>
 
 <template data-sc="if" value="{{pg.inv}}" hint-placeholder-val="{{ true }}">
-<div style="position:sticky;top:85px;z-index:9;box-shadow:0 6px 16px rgba(10,25,47,.06)">
+<div style="position:sticky;top:85px;z-index:{{riskZ}};box-shadow:0 6px 16px rgba(10,25,47,.06)">
 <div style="position:relative">
 <template data-sc="if" value="{{so.unpinned}}" hint-placeholder-val="{{ true }}">
 <section aria-label="Investor" style="background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:18px 40px;border-bottom:1px solid #eef0f2">
@@ -215,7 +215,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 </div>
 <svg width="104" height="62" viewBox="0 0 150 84" role="img" aria-label="Composite risk score 3.2 of 4"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#be2a2a"></stop><stop offset="1" stop-color="#ef7f1a"></stop></linearGradient></defs><path d="M12 78a63 63 0 0 1 126 0" fill="none" stroke="#eef0f2" stroke-width="13" stroke-linecap="round"></path><path d="M12 78a63 63 0 0 1 112-40" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round"></path><text x="75" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#b3261e" font-family="Mulish">3.2</text></svg>
 <template data-sc="if" value="{{riskPop}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="Profile risk rating" style="position:absolute;top:calc(100% + 10px);right:0;width:360px;max-width:80vw;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:16px;display:flex;flex-direction:column;gap:10px;z-index:25">
+<div onClick="{{riskPopToggle}}" aria-hidden="true" style="position:fixed;inset:0;background:rgba(57,57,57,.3);z-index:58;animation:dcFade .15s"></div><div role="dialog" aria-label="Profile risk rating" style="position:absolute;top:calc(100% + 10px);right:0;width:360px;max-width:80vw;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:16px;display:flex;flex-direction:column;gap:10px;;z-index:59">
 <div style="display:flex;align-items:center"><b style="font-size:15px">Composite risk score · 3.2 / 4</b><div style="flex:1"></div><button aria-label="Close" onClick="{{riskPopToggle}}" style="border:0;background:none;font-size:18px;color:#5c6e89">✕</button></div>
 <div style="font-size:13px;color:#b3261e;font-weight:600">▲ 0.7 since last review (Aug 2024)</div>
 <div class="grp"><template data-sc="for" list="{{riskCalc}}" as="r" hint-placeholder-count="6"><div class="kv" style="grid-template-columns:1fr auto auto"><span class="k">{{r.0}}</span><span>{{r.1}}</span><b style="color:#b3261e">{{r.2}}</b></div></template></div>
@@ -244,7 +244,7 @@ a{color:#dc6009}a:hover{color:#97291e}
 <button class="lnk" onClick="{{riskPopToggle}}" aria-expanded="{{riskPop}}" style="display:flex;align-items:center;gap:4px;font-weight:700">Profile Risk Rating<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path></svg></button>
 <span title="Composite risk score 3.2 of 4 · High" style="font-size:26px;font-weight:900;color:#b3261e;line-height:1">3.2</span>
 <template data-sc="if" value="{{riskPop}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="Profile risk rating" style="position:absolute;top:calc(100% + 14px);right:0;width:360px;max-width:80vw;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:16px;display:flex;flex-direction:column;gap:10px;z-index:25">
+<div onClick="{{riskPopToggle}}" aria-hidden="true" style="position:fixed;inset:0;background:rgba(57,57,57,.3);z-index:58;animation:dcFade .15s"></div><div role="dialog" aria-label="Profile risk rating" style="position:absolute;top:calc(100% + 14px);right:0;width:360px;max-width:80vw;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 12px 32px rgba(10,25,47,.18);padding:16px;display:flex;flex-direction:column;gap:10px;;z-index:59">
 <div style="display:flex;align-items:center"><b style="font-size:15px">Composite risk score · 3.2 / 4 · High</b><div style="flex:1"></div><button aria-label="Close" onClick="{{riskPopToggle}}" style="border:0;background:none;font-size:18px;color:#5c6e89">✕</button></div>
 <div style="font-size:13px;color:#b3261e;font-weight:600">▲ 0.7 since last review (Aug 2024)</div>
 <div class="grp"><template data-sc="for" list="{{riskCalc}}" as="r" hint-placeholder-count="6"><div class="kv" style="grid-template-columns:1fr auto auto"><span class="k">{{r.0}}</span><span>{{r.1}}</span><b style="color:#b3261e">{{r.2}}</b></div></template></div>
@@ -2961,7 +2961,7 @@ const rad=on=>RD(on);
       banks:[['HDFC Bank','XXXXXX4521 · Primary'],['ICICI Bank','XXXXXX7712'],['IDFC Bank','XXXXXX1234'],['SBI Bank','XXXXXX9087']],
       docs:[['PAN Card','1.2 MB · 10 Jan 2024'],['Bank Statement (6M)','4.7 MB · 05 Dec 2024'],['Source of Funds','0.5 MB · 07 Dec 2024'],['KYC Form','0.8 MB · 12 Mar 2024']],
       factors:[['High Risk Country Exposure',1],['High Value Customer',1],['Politically Exposed Person',1],['Frequent Large Transactions',1],['Multiple Account Activity',0],['Public Domain Alert',1]].map(([t,on])=>({t,dot:'width:7px;height:7px;border-radius:50%;flex:none;background:'+(on?'#b3261e':'#c9d0da')})),
-      riskOpen:s.riskOpen,riskBtn:s.riskOpen?'Hide Risk Calculation':'View Risk Calculation',toggleRisk:()=>set({riskOpen:!s.riskOpen}),riskPop:s.riskPop,riskPopToggle:()=>set({riskPop:!s.riskPop}),
+      riskOpen:s.riskOpen,riskBtn:s.riskOpen?'Hide Risk Calculation':'View Risk Calculation',toggleRisk:()=>set({riskOpen:!s.riskOpen}),riskPop:s.riskPop,riskZ:s.riskPop?60:9,riskPopToggle:()=>set({riskPop:!s.riskPop}),
       riskCalc:[['PEP status','Weight 25%','+0.9'],['Country Exposure','Weight 15%','+0.5'],['Transaction Velocity','Weight 20%','+0.7'],['Public Domain','Weight 15%','+0.5'],['Connected high-risk entities','Weight 15%','+0.4'],['Product Risk (AIF/PMS)','Weight 10%','+0.2']],
       months,g1ticks,periods,modes,g2,chart,views,bySub,byType:!bySub,subLegend,tt,ivTabs,iv,folios:fPg.rows,fpg:fPg,spg:sPg,
       schemes:sPg.rows,noSchemes:schemes.length===0,query:s.query,onQuery:e=>set({query:e.target.value,sP:1}),
